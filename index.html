@@ -163,7 +163,31 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 .stat b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1260px){#stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:680px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-</style><script id="alx-skin-boot">(function(){var d=document.documentElement,s='terminal';try{var c=JSON.parse(localStorage.getItem('alx.cfg.v2')||'{}');if(c.skin)s=c.skin}catch(e){}d.dataset.skin=s;if(s==='terminal')d.dataset.theme='dark'})();</script><body><div id="termbar"><div class="tb-row"><span class="tb-brand">ALX<b>TERMINAL</b></span><div class="tb-cmd"><span>⟩</span><input id="cmd" list="cmdList" autocomplete="off" spellcheck="false" dir="ltr" aria-label="خط فرمان" placeholder="LMAHDS03 Comdty GP · CURVE · ARB · MRG · ALRT LME_3M &lt; 2750 · HELP   ( / )"><datalist id="cmdList"></datalist></div><div id="connLights" class="tb-lights" aria-live="polite"></div><div id="clocks" class="tb-clocks"></div><div class="tb-sets"><select id="skinSel" aria-label="پوسته"><option value="terminal">پوستهٔ ترمینال</option><option value="atlas">پوستهٔ اطلس</option></select><select id="digitSel" aria-label="نوع ارقام"><option value="en">0-9</option><option value="fa">۰-۹</option></select></div></div><div id="tape" class="tb-tape" dir="ltr" aria-label="نوار قیمت"><div class="tape-in" id="tapeIn"></div></div></div><div id="simBanner" hidden>حالت شبیه‌سازی فعال است — اعداد با برچسب SIM واقعی نیستند و ذخیره نمی‌شوند.</div><header><div class="wrap"><div class="eyebrow"><span>اطلس فلزات پایه &nbsp; / &nbsp; میز تحلیل بازرگانی</span><b class="eng">MARKET INTELLIGENCE &nbsp; / &nbsp; LIVE TERMINAL &nbsp; / &nbsp; NETWORK EXPLORER</b><label class="theme-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>ظاهر داشبورد <select id="themeMode" aria-label="تم کل داشبورد"><option value="system">مطابق دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></div><div class="mast"><div><h1>رصدخانهٔ قیمت و حاشیهٔ آلومینیوم</h1><p>خرید از چین، تولید در ایران و قیمت‌گذاری جهانی • پایش لحظه‌ای بازار با اتصال به بلومبرگ و منابع عمومی، شبکهٔ متغیرها، شواهد و مدل‌های مالی در یک ترمینال.</p></div><div class="atom" dir="ltr"><sup>13</sup> Al</div></div></div></header><main class="wrap"><noscript>برای نمایش گراف تعاملی، فایل را در مرورگری با JavaScript فعال باز کنید.</noscript><div class="stats" id="stats"></div><nav class="tabs" aria-label="بخش‌های داشبورد"><button data-tab="live" class="tl">ترمینال زنده</button><button data-tab="curve" class="tl">منحنی و آربیتراژ</button><button data-tab="margin" class="tl">حاشیهٔ زنده</button><button data-tab="alerts" class="tl">هشدار و تقویم<span id="alertDot" class="alert-dot" hidden></span></button><button data-tab="news" class="tl">اخبار</button><button data-tab="conn" class="tl">اتصالات داده</button><span class="tabsep" aria-hidden="true"></span><button data-tab="desk">میز تحلیل</button><button data-tab="map">شبکهٔ روابط</button><button data-tab="register">رجیستر شاخص‌ها</button><button data-tab="models">آبشار و سناریو</button><button data-tab="audit">تطبیق منابع</button><button data-tab="evidence">دفتر شواهد</button><button data-tab="lab">همبستگی</button><button data-tab="data">جداول مبنای ۰۰۲</button><button data-tab="guide">روش و پایش</button></nav>
+/* Live Market Intelligence Graph (Cytoscape.js) */
+.tabs button{padding:5px 7px;font-size:11.5px}
+.lg-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:12px}
+.lg-toolbar label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.lg-toolbar select,.lg-toolbar input[type=search]{font-size:12px;min-height:28px;padding:2px 7px}
+.lg-layers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--surface);font-size:11.5px}
+.lg-layers label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.lg-layout{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:12px;padding:10px;align-items:stretch}
+.lg-canvas-wrap{position:relative;height:clamp(540px,67vh,760px);border:1px solid var(--line);border-radius:4px;overflow:hidden;background-color:var(--mapbg);background-image:radial-gradient(var(--mapdots) .85px,transparent .85px);background-size:16px 16px}
+#lgCanvas{width:100%;height:100%;display:block}
+.lg-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--surface);opacity:.94;z-index:5;text-align:center;padding:20px}
+.lg-controls-float{position:absolute;top:10px;left:10px;z-index:4;display:flex;gap:4px;direction:ltr}
+.lg-controls-float button{min-width:30px;min-height:28px;padding:2px 8px;font:700 13px var(--mono)}
+.lg-inspector{border:1px solid var(--line);border-radius:4px;background:var(--surface);max-height:clamp(540px,67vh,760px);overflow:auto;padding:12px}
+.lg-ins-sec{padding:9px 0;border-bottom:1px solid var(--line)}
+.lg-ins-sec:first-child{padding-top:0}
+.lg-ins-sec:last-child{border-bottom:0;padding-bottom:0}
+.lg-ins-sec h3{font-size:15px;margin:4px 0;color:var(--strong)}
+.lg-ins-sec h4{font-size:12px;margin:0 0 6px;color:var(--strong)}
+.lg-rowbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;margin:3px 0;border:1px solid var(--line);background:var(--panel2);border-radius:3px;text-align:right;font-size:11.5px;min-height:30px}
+.lg-rowbtn:hover{background:var(--hover);border-color:var(--accent)}
+.lg-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--muted)}
+.lg-swatch{display:inline-block;width:18px;height:0;border-bottom:2.5px solid;margin-inline-end:5px;vertical-align:middle}
+@media(max-width:1100px){.lg-layout{grid-template-columns:1fr}.lg-inspector{max-height:none}}
+</style><script id="alx-skin-boot">(function(){var d=document.documentElement,s='terminal';try{var c=JSON.parse(localStorage.getItem('alx.cfg.v2')||'{}');if(c.skin)s=c.skin}catch(e){}d.dataset.skin=s;if(s==='terminal')d.dataset.theme='dark'})();</script><body><div id="termbar"><div class="tb-row"><span class="tb-brand">ALX<b>TERMINAL</b></span><div class="tb-cmd"><span>⟩</span><input id="cmd" list="cmdList" autocomplete="off" spellcheck="false" dir="ltr" aria-label="خط فرمان" placeholder="LMAHDS03 Comdty GP · CURVE · ARB · MRG · ALRT LME_3M &lt; 2750 · HELP   ( / )"><datalist id="cmdList"></datalist></div><div id="connLights" class="tb-lights" aria-live="polite"></div><div id="clocks" class="tb-clocks"></div><div class="tb-sets"><select id="skinSel" aria-label="پوسته"><option value="terminal">پوستهٔ ترمینال</option><option value="atlas">پوستهٔ اطلس</option></select><select id="digitSel" aria-label="نوع ارقام"><option value="en">0-9</option><option value="fa">۰-۹</option></select></div></div><div id="tape" class="tb-tape" dir="ltr" aria-label="نوار قیمت"><div class="tape-in" id="tapeIn"></div></div></div><div id="simBanner" hidden>حالت شبیه‌سازی فعال است — اعداد با برچسب SIM واقعی نیستند و ذخیره نمی‌شوند.</div><header><div class="wrap"><div class="eyebrow"><span>اطلس فلزات پایه &nbsp; / &nbsp; میز تحلیل بازرگانی</span><b class="eng">MARKET INTELLIGENCE &nbsp; / &nbsp; LIVE TERMINAL &nbsp; / &nbsp; NETWORK EXPLORER</b><label class="theme-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>ظاهر داشبورد <select id="themeMode" aria-label="تم کل داشبورد"><option value="system">مطابق دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></div><div class="mast"><div><h1>رصدخانهٔ قیمت و حاشیهٔ آلومینیوم</h1><p>خرید از چین، تولید در ایران و قیمت‌گذاری جهانی • پایش لحظه‌ای بازار با اتصال به بلومبرگ و منابع عمومی، شبکهٔ متغیرها، شواهد و مدل‌های مالی در یک ترمینال.</p></div><div class="atom" dir="ltr"><sup>13</sup> Al</div></div></div></header><main class="wrap"><noscript>برای نمایش گراف تعاملی، فایل را در مرورگری با JavaScript فعال باز کنید.</noscript><div class="stats" id="stats"></div><nav class="tabs" aria-label="بخش‌های داشبورد"><button data-tab="live" class="tl">ترمینال زنده</button><button data-tab="curve" class="tl">منحنی و آربیتراژ</button><button data-tab="margin" class="tl">حاشیهٔ زنده</button><button data-tab="alerts" class="tl">هشدار و تقویم<span id="alertDot" class="alert-dot" hidden></span></button><button data-tab="news" class="tl">اخبار</button><button data-tab="conn" class="tl">اتصالات داده</button><button data-tab="livegraph" class="tl">شبکهٔ زندهٔ بازار</button><span class="tabsep" aria-hidden="true"></span><button data-tab="desk">میز تحلیل</button><button data-tab="map">شبکهٔ روابط</button><button data-tab="register">رجیستر شاخص‌ها</button><button data-tab="models">آبشار و سناریو</button><button data-tab="audit">تطبیق منابع</button><button data-tab="evidence">دفتر شواهد</button><button data-tab="lab">همبستگی</button><button data-tab="data">جداول مبنای ۰۰۲</button><button data-tab="guide">روش و پایش</button></nav>
 <section id="live" class="pane" hidden>
 <div class="lv-grid">
 <article class="panel t-panel" id="weiPanel"><div class="t-head"><b>WEI ⟩ مانیتور بازار</b><div class="t-tools"><span id="grpChips"></span><input id="weiQ" type="search" placeholder="فیلتر نماد / تیکر…" aria-label="فیلتر مانیتور"><button id="weiCsv" title="خروجی CSV از تابلوی فعلی">CSV</button></div></div><div class="t-scroll" id="weiWrap"><table class="t-table" id="weiTable"></table></div><div class="t-note" id="weiNote"></div></article>
@@ -226,6 +250,63 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 </div>
 <article class="panel t-panel"><div class="t-head"><b>DQ ⟩ دفتر کیفیت داده (رد، قرنطینه، اختلاف منابع)</b><button id="dqClear">پاک‌کردن</button></div><div id="dqLog" class="t-scroll mid"></div></article>
 <article class="panel"><h3>ملاحظات مجوز و انطباق</h3><p class="fine">دادهٔ Bloomberg Desktop API فقط برای کاربر دارای مجوز روی همان رایانه است؛ توزیع در شبکه یا برای کاربران دیگر به B-PIPE یا مجوز سرور نیاز دارد. نمایش و بازتوزیع قیمت‌های LME، SHFE، CME و ارزیابی‌های Platts/Fastmarkets/SMM تابع مجوز همان ناشر است. خواندن جدول عمومی Westmetall باید با فاصلهٔ زمانی معقول و مطابق شرایط استفادهٔ آن سایت باشد. این داشبورد داده را به هیچ سروری غیر از اتصال‌های تعریف‌شده توسط شما ارسال نمی‌کند.</p></article>
+</section>
+<section id="livegraph" class="pane" hidden>
+<article class="panel t-panel">
+  <div class="t-head">
+    <b>GRAPH ⟩ شبکهٔ زندهٔ بازار، بازیگران، همبستگی و اخبار (Cytoscape.js)</b>
+    <div class="t-tools">
+      <span class="t-badge" id="lgSummary">در حال ساخت شبکه…</span>
+      <button id="lgRelayout" class="primary">بازچینی شبکه</button>
+    </div>
+  </div>
+  <div class="lg-toolbar">
+    <label>چیدمان <select id="lgLayout" aria-label="چیدمان شبکه">
+      <option value="fcose">خوشه‌ای ارگانیک (fCoSE)</option>
+      <option value="dagre">سلسله‌مراتب علّی (Dagre)</option>
+      <option value="concentric">مرکزیت شاخص‌ها (Concentric)</option>
+    </select></label>
+    <label>جست‌وجو <input id="lgSearch" type="search" placeholder="نام گره، نماد یا خبر…" aria-label="جست‌وجوی گره در شبکه زنده"></label>
+    <label>آستانهٔ همبستگی <input id="lgCorr" type="range" min="0.30" max="0.90" step="0.05" value="0.45" aria-label="آستانه ضریب همبستگی"><span id="lgCorrVal" class="num" style="min-width:34px">0.45</span></label>
+    <label>پنجرهٔ خبر <select id="lgNewsWin" aria-label="بازه زمانی اخبار">
+      <option value="24">۲۴ ساعت اخیر</option>
+      <option value="72" selected>۷۲ ساعت اخیر</option>
+      <option value="168">۷ روز اخیر</option>
+      <option value="0">همهٔ اخبار دریافتی</option>
+    </select></label>
+    <button id="lgReset">پاک‌کردن تمرکز</button>
+  </div>
+  <div class="lg-layers">
+    <span>لایه‌های فعال:</span>
+    <label><input type="checkbox" data-lg-layer="market" checked>قیمت و کلان</label>
+    <label><input type="checkbox" data-lg-layer="derived" checked>شاخص و هشدار</label>
+    <label><input type="checkbox" data-lg-layer="actors" checked>تولیدکنندگان و بورس‌ها</label>
+    <label><input type="checkbox" data-lg-layer="news" checked>اخبار زنده RSS</label>
+    <label><input type="checkbox" data-lg-layer="corr" checked>همبستگی آماری زنده</label>
+  </div>
+  <div class="lg-layout">
+    <div class="lg-canvas-wrap">
+      <div id="lgCanvas" data-testid="live-graph-canvas" role="region" aria-label="گراف تعاملی زنده بازار آلومینیوم"></div>
+      <div class="lg-controls-float">
+        <button id="lgZoomIn" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">+</button>
+        <button id="lgZoomOut" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button>
+        <button id="lgFit" title="نمایش کل شبکه" aria-label="نمایش کل شبکه">⊡</button>
+      </div>
+      <div id="lgEmpty" class="lg-empty" hidden>
+        <p>گره‌ای مطابق فیلتر یا جست‌وجوی فعلی یافت نشد.</p>
+        <button id="lgClearFilters" class="primary">بازنشانی فیلترها</button>
+      </div>
+    </div>
+    <aside id="lgInspector" class="lg-inspector" aria-live="polite"></aside>
+  </div>
+  <div class="lg-legend">
+    <span><i class="lg-swatch" style="border-color:var(--up)"></i>اثر هم‌جهت (+) / رشد قیمت</span>
+    <span><i class="lg-swatch" style="border-color:var(--dn)"></i>اثر خلاف‌جهت (−) / هشدار قرمز</span>
+    <span><i class="lg-swatch" style="border-color:#a78bfa;border-bottom-style:dashed"></i>همبستگی آماری زنده (Rolling r)</span>
+    <span><i class="lg-swatch" style="border-color:#fb7185;border-bottom-style:dotted"></i>رویداد خبری زنده (RSS)</span>
+    <span>شکل شش‌ضلعی: تولیدکنندگان و بورس‌ها · پخ‌دار: شاخص محاسباتی</span>
+  </div>
+</article>
 </section>
 <dialog id="instDlg" class="t-dlg"><div class="t-head"><b id="instDlgT"></b><button id="instDlgX">بستن ×</button></div><div id="instDlgB" class="t-body"></div></dialog>
 
@@ -802,7 +883,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   const COMMANDS = {
     WEI:'live', MON:'live', TOP:'live', GP:'live', CURVE:'curve', FWD:'curve', CRV:'curve', ARB:'curve', SPRD:'curve',
     MRG:'margin', MARGIN:'margin', BE:'margin', ALRT:'alerts', ALERT:'alerts', EVTS:'alerts', CAL:'alerts', N:'news', NEWS:'news', TOP_NEWS:'news',
-    CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', MAP:'map', NET:'map', REG:'register', SIG:'live', DESK:'desk', AUD:'audit', EV:'evidence', LAB:'lab', MOD:'models', HELP:'help', H:'help'
+    CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', GRAPH:'livegraph', LG:'livegraph', NETLIVE:'livegraph', MAP:'map', NET:'map', REG:'register', SIG:'live', DESK:'desk', AUD:'audit', EV:'evidence', LAB:'lab', MOD:'models', HELP:'help', H:'help'
   };
   function parseCommand(raw) {
     const s = String(raw || '').trim().replace(/<GO>$/i, '').trim(); if (!s) return null;
@@ -932,8 +1013,70 @@ document.addEventListener('DOMContentLoaded', function () {
       if (v === 'alerts') { renderAlertLog(); renderRules(); renderSessions(); renderEvents(); }
       if (v === 'conn') { renderConn(); renderDQLog(); }
       if (v === 'news') renderNews();
+      if (v === 'livegraph') { syncLiveGraph(); if (window.AlxLiveGraph) window.AlxLiveGraph.onTabActivated(); }
       if (v === 'register') augmentRegister();
     } catch (e) { S.note('err', 'خطای نمایش: ' + e.message); if (window.console) console.error(e); }
+  }
+
+  function buildLiveGraphSnapshots() {
+    const sigMap = Object.fromEntries((window.ALX_SIGNALS || evalSignals()).map(e => [e.rule.inst, e]));
+    const out = {};
+    for (const x of A.ALL) {
+      const r = S.q[x.id] || {best:null, daily:{}};
+      const v = S.value(x.id);
+      const prev = S.prevClose(x.id);
+      const [, pct] = chgOf(x.id);
+      const dailyEntries = Object.entries(r.daily || {}).sort((a, b) => a[0] < b[0] ? -1 : 1);
+      const vals = dailyEntries.map(d => d[1].v).filter(Number.isFinite);
+      const st = S.status(x.id);
+      const sig = sigMap[x.id];
+      out[x.id] = {
+        id: x.id,
+        short: x.short,
+        label: x.label,
+        group: x.g,
+        unit: x.unit,
+        dp: x.dp ?? 2,
+        value: Number.isFinite(v) ? v : null,
+        prevClose: Number.isFinite(prev) ? prev : null,
+        chgPct: Number.isFinite(pct) ? pct : null,
+        zScore: Number.isFinite(A.zscore(vals)) ? A.zscore(vals) : null,
+        ts: r.best ? r.best.ts : null,
+        src: r.best ? A.srcBase(r.best.src) : '—',
+        freshCode: st.code,
+        alertLevel: sig ? sig.level : 'ok',
+        alertText: sig ? `${sig.rule.reg}: ${sig.text}${sig.rule.txt ? ' · ' + sig.rule.txt : ''}` : '',
+        series: dailyEntries.slice(-90).map(([d, o]) => [d, o.v])
+      };
+    }
+    return out;
+  }
+
+  let lgMounted = false;
+  function mountLiveGraph() {
+    if (!window.AlxLiveGraph || !$('lgCanvas')) return;
+    if (!lgMounted) {
+      lgMounted = true;
+      window.AlxLiveGraph.mount({
+        container: $('lgCanvas'),
+        inspector: $('lgInspector'),
+        summaryEl: $('lgSummary'),
+        emptyEl: $('lgEmpty'),
+        bridge: {
+          getInstrumentsSnapshot: buildLiveGraphSnapshots,
+          getNews: () => NEWS,
+          onOpenInstrumentChart: (id) => selectInst(id, 'GP'),
+          onOpenInstrumentDetail: (id) => openInst(id)
+        }
+      });
+    } else {
+      window.AlxLiveGraph.syncFromBridge(false);
+    }
+  }
+  function syncLiveGraph() {
+    if (!window.AlxLiveGraph) return;
+    if (!lgMounted) mountLiveGraph();
+    else window.AlxLiveGraph.syncFromBridge(false);
   }
 
   // ---------- terminal bar, tape, clocks
@@ -1482,7 +1625,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let NEWS = LS.get('alx.news.v2', []), newsTag = 'ALL';
   const NTAGS = {LME:/\bLME\b|London Metal/i, SHFE:/SHFE|Shanghai|China|چین/i, AO:/alumina|bauxite|آلومینا|بوکسیت/i, IRN:/Iran|ایران|\bIME\b|Tehran/i, SAN:/sanction|OFAC|تحریم|tariff|Section 232|CBAM/i, LOG:/freight|shipping|Hormuz|vessel|کرایه|هرمز/i, MAC:/\bFed\b|dollar|DXY|PMI|inflation|yuan/i};
   const NTL = {ALL:'همه', LME:'LME', SHFE:'چین/SHFE', AO:'آلومینا/بوکسیت', IRN:'ایران', SAN:'تحریم/تعرفه', LOG:'حمل', MAC:'کلان'};
-  function mergeNews(items) { const seen = new Set(NEWS.map(n => n.url || n.title)); let add = 0; for (const n of items) { const k = n.url || n.title; if (!k || seen.has(k)) continue; seen.add(k); NEWS.push({t:A.toMs(n.t) || Date.now(), title:String(n.title || ''), src:n.src || '', url:/^https?:\/\//.test(n.url || '') ? n.url : '', sum:n.summary || ''}); add++; } NEWS.sort((a, b) => b.t - a.t); NEWS = NEWS.slice(0, 400); LS.set('alx.news.v2', NEWS); if (add && visiblePane() === 'news') renderNews(); }
+  function mergeNews(items) { const seen = new Set(NEWS.map(n => n.url || n.title)); let add = 0; for (const n of items) { const k = n.url || n.title; if (!k || seen.has(k)) continue; seen.add(k); NEWS.push({t:A.toMs(n.t) || Date.now(), title:String(n.title || ''), src:n.src || '', url:/^https?:\/\//.test(n.url || '') ? n.url : '', sum:n.summary || ''}); add++; } NEWS.sort((a, b) => b.t - a.t); NEWS = NEWS.slice(0, 400); LS.set('alx.news.v2', NEWS); if (add) { if (visiblePane() === 'news') renderNews(); if (visiblePane() === 'livegraph') syncLiveGraph(); } }
   function renderNews() {
     $('newsChips').innerHTML = Object.entries(NTL).map(([k, l]) => `<button class="chip ${newsTag === k ? 'on' : ''}" data-ntag="${k}">${H(l)}</button>`).join('');
     const q = ($('newsQ').value || '').toLowerCase(), kws = CFG.keywords.split(',').map(s => s.trim()).filter(Boolean), re = kws.length ? new RegExp('(' + kws.map(k => H(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi') : null;
@@ -1607,7 +1750,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ---------- Skin
-  function applySkin() { document.documentElement.dataset.skin = CFG.skin; if (CFG.skin === 'terminal' && typeof window.setAtlasAppearance === 'function' && document.documentElement.dataset.theme !== 'dark') window.setAtlasAppearance('dark'); try { if (typeof graphStyles === 'function') graphStyles(); } catch (e) { /* graph hidden */ } }
+  function applySkin() { document.documentElement.dataset.skin = CFG.skin; if (CFG.skin === 'terminal' && typeof window.setAtlasAppearance === 'function' && document.documentElement.dataset.theme !== 'dark') window.setAtlasAppearance('dark'); try { if (typeof graphStyles === 'function') graphStyles(); } catch (e) { /* graph hidden */ } if (window.AlxLiveGraph) window.AlxLiveGraph.refreshTheme(); }
 
   // ---------- Events wiring
   document.addEventListener('click', e => {
@@ -1690,17 +1833,51 @@ document.addEventListener('DOMContentLoaded', function () {
     $('digitSel').value = CFG.digits; $('digitSel').onchange = () => { CFG.digits = $('digitSel').value; A.setDigits(CFG.digits); saveCfg(); buildWEI(); buildTape(); renderStats(); refreshVisible(); };
     document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTimeout(() => refreshVisible(b.dataset.tab), 0); });
     ['regQ', 'regSide', 'regStatus'].forEach(id => { const el = $(id); if (!el) return; el.addEventListener(id === 'regQ' ? 'input' : 'change', () => setTimeout(augmentRegister, 0)); });
+    // Live Market Graph toolbar & inspector wiring
+    if ($('lgLayout')) $('lgLayout').onchange = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.setLayout($('lgLayout').value); };
+    if ($('lgSearch')) $('lgSearch').oninput = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.setFilterPatch({ searchQuery: $('lgSearch').value }); };
+    if ($('lgCorr')) $('lgCorr').oninput = () => { const v = +$('lgCorr').value; if ($('lgCorrVal')) $('lgCorrVal').textContent = v.toFixed(2); if (window.AlxLiveGraph) window.AlxLiveGraph.setFilterPatch({ corrThreshold: v }); };
+    if ($('lgNewsWin')) $('lgNewsWin').onchange = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.setFilterPatch({ newsWindowHours: +$('lgNewsWin').value }); };
+    document.querySelectorAll('[data-lg-layer]').forEach(cb => { cb.onchange = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.setFilterPatch({ layer: cb.dataset.lgLayer, layerValue: cb.checked }); }; });
+    if ($('lgRelayout')) $('lgRelayout').onclick = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.setLayout($('lgLayout') ? $('lgLayout').value : 'fcose'); };
+    if ($('lgReset')) $('lgReset').onclick = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.clearSelection(); };
+    if ($('lgZoomIn')) $('lgZoomIn').onclick = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.zoomBy(1.22); };
+    if ($('lgZoomOut')) $('lgZoomOut').onclick = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.zoomBy(0.82); };
+    if ($('lgFit')) $('lgFit').onclick = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.fit(); };
+    if ($('lgClearFilters')) $('lgClearFilters').onclick = () => {
+      if ($('lgSearch')) $('lgSearch').value = '';
+      if ($('lgCorr')) $('lgCorr').value = '0.45';
+      if ($('lgCorrVal')) $('lgCorrVal').textContent = '0.45';
+      if ($('lgNewsWin')) $('lgNewsWin').value = '72';
+      document.querySelectorAll('[data-lg-layer]').forEach(cb => { cb.checked = true; if (window.AlxLiveGraph) window.AlxLiveGraph.setFilterPatch({ layer: cb.dataset.lgLayer, layerValue: true }); });
+      if (window.AlxLiveGraph) window.AlxLiveGraph.setFilterPatch({ searchQuery: '', corrThreshold: 0.45, newsWindowHours: 72 });
+    };
+    if ($('lgInspector')) $('lgInspector').addEventListener('click', e => {
+      const btn = e.target.closest('button'); if (!btn || !window.AlxLiveGraph) return;
+      const d = btn.dataset;
+      if (d.lgNode) window.AlxLiveGraph.selectNode(d.lgNode, 1);
+      else if (d.lgEdge) window.AlxLiveGraph.selectEdge(d.lgEdge);
+      else if (d.lgClear) window.AlxLiveGraph.clearSelection();
+      else if (d.lgShock) {
+        const cur = $('lgCanvas') && $('lgCanvas').dataset.selected;
+        if (cur) window.AlxLiveGraph.selectNode(cur, +d.lgShock === -1 ? -1 : 1);
+      }
+      else if (d.lgGp) selectInst(d.lgGp, 'GP');
+      else if (d.lgDes) openInst(d.lgDes);
+    });
+    window.addEventListener('alx-live-graph-ready', () => { mountLiveGraph(); if (visiblePane() === 'livegraph' && window.AlxLiveGraph) window.AlxLiveGraph.onTabActivated(); });
     window.addEventListener('resize', () => { clearTimeout(window.__alxRs); window.__alxRs = setTimeout(() => refreshVisible(), 250); });
   }
 
   // ---------- Boot
   function boot() {
-    const prevTheme = window.onAtlasTheme; window.onAtlasTheme = function (th, mode) { if (th === 'light' && CFG.skin === 'terminal') { CFG.skin = 'atlas'; saveCfg(); document.documentElement.dataset.skin = 'atlas'; $('skinSel').value = 'atlas'; } if (typeof prevTheme === 'function') prevTheme(th, mode); };
+    const prevTheme = window.onAtlasTheme; window.onAtlasTheme = function (th, mode) { if (th === 'light' && CFG.skin === 'terminal') { CFG.skin = 'atlas'; saveCfg(); document.documentElement.dataset.skin = 'atlas'; $('skinSel').value = 'atlas'; } if (typeof prevTheme === 'function') prevTheme(th, mode); if (window.AlxLiveGraph) window.AlxLiveGraph.refreshTheme(); };
     applySkin(); buildTape(); buildWEI(); buildGPControls(); wire(); renderStats(); renderLights(); renderClocks(); renderSrcLinks(); fixLabels();
     Object.keys(S.q).forEach(patchNode); evalSignals();
     setInterval(renderClocks, 20e3); setInterval(() => { if (visiblePane() === 'alerts') renderSessions(); }, 30e3);
     setInterval(() => { Object.values(S.q).forEach(r => { if (r.best && !A.isDerived(r.id)) S.pick(r); }); A.ALL.forEach(x => updateRow(x.id, true)); renderStats(); }, 30e3); // ageing → STALE transitions
     const foot = document.querySelector('footer span'); if (foot) foot.textContent = '۷ گزارش + ۳ کارپوشه + منابع دادهٔ زنده (Sina، MetalCharts، Westmetall، ECB، US Treasury، Yahoo Finance، Twelve Data، TGJU، Google News RSS) • هر عدد با منبع، زمان و وضعیت تازگی نمایش داده می‌شود.';
+    mountLiveGraph();
     goTab('live');
     bootstrapPull();
     ecbStart(); cuStart(); if (CFG.sim) simSet(true); if (CFG.gwAuto) gwConnect(); else setConn('GW', 'off', 'اتصال خودکار خاموش است');
