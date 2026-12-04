@@ -1,0 +1,6 @@
+{
+  "name": "ترمینال آلومینیوم | پایش لحظه‌ای بازار",
+  "description": "داشبورد عملیاتی پایش لحظه‌ای بازار آلومینیوم، منحنی آتی، آربیتراژ چین، حاشیه ذوب و شبکه متغیرها متصل به منابع داده واقعی رایگان",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
