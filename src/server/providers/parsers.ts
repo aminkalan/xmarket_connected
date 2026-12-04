@@ -637,3 +637,110 @@ export function parseTwelveDataSeries(json: unknown, limit = 400): [string, numb
   return [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-limit);
 }
 
+interface MetalChartsItem {
+  symbol?: string;
+  price?: number | string;
+  change24h?: number | string;
+  changePercent24h?: number | string;
+  high24h?: number | string;
+  low24h?: number | string;
+  open24h?: number | string;
+  bid?: number | string;
+  ask?: number | string;
+  exchange?: string;
+  marketType?: string;
+  timestamp?: string;
+  stale?: boolean;
+  currency?: string;
+  unit?: string;
+}
+
+/**
+ * Parses MetalCharts `/v1/prices` JSON into an LME_3M MarketQuote from the `ALI` contract.
+ */
+export function parseMetalChartsPrices(json: unknown): {
+  quote: MarketQuote | null;
+  summary: string;
+} {
+  const root = json as {
+    success?: boolean;
+    error?: string;
+    message?: string;
+    count?: number;
+    data?: Record<string, MetalChartsItem>;
+  };
+
+  if (!root || root.success === false || !root.data || typeof root.data !== 'object') {
+    return { quote: null, summary: root?.message || root?.error || '' };
+  }
+
+  const ali = root.data.ALI;
+  if (!ali) {
+    return { quote: null, summary: 'نماد ALI در پاسخ MetalCharts یافت نشد' };
+  }
+
+  const price = Number(ali.price);
+  if (!Number.isFinite(price) || price <= 0) {
+    return { quote: null, summary: 'قیمت نامعتبر برای ALI از MetalCharts' };
+  }
+
+  const bid = Number(ali.bid);
+  const ask = Number(ali.ask);
+  const high = Number(ali.high24h);
+  const low = Number(ali.low24h);
+  const open = Number(ali.open24h);
+  const chg24 = Number(ali.change24h);
+  const computedPrev =
+    Number.isFinite(open) && open > 0
+      ? open
+      : Number.isFinite(chg24) && price - chg24 > 0
+        ? +(price - chg24).toFixed(4)
+        : undefined;
+
+  const parsedTs = ali.timestamp ? Date.parse(ali.timestamp) : NaN;
+  const ts = Number.isFinite(parsedTs) ? parsedTs : Date.now();
+  const exchange = ali.exchange || 'LME';
+  const currency = ali.currency || 'USD';
+  const unit = ali.unit || 'mt';
+  const totalCount = typeof root.count === 'number' ? root.count : Object.keys(root.data).length;
+
+  const quote: MarketQuote = {
+    id: 'LME_3M',
+    v: +price.toFixed(2),
+    ts,
+    src: 'METALCHARTS',
+    cad: ali.stale ? 'd' : 'rt',
+    bid: Number.isFinite(bid) && bid > 0 ? +bid.toFixed(2) : undefined,
+    ask: Number.isFinite(ask) && ask > 0 ? +ask.toFixed(2) : undefined,
+    open: Number.isFinite(open) && open > 0 ? +open.toFixed(2) : undefined,
+    high: Number.isFinite(high) && high > 0 ? +high.toFixed(2) : undefined,
+    low: Number.isFinite(low) && low > 0 ? +low.toFixed(2) : undefined,
+    prev: computedPrev !== undefined ? +computedPrev.toFixed(2) : undefined,
+    note: `MetalCharts (${exchange} ${ali.symbol || 'ALI'} · ${currency}/${unit})`,
+  };
+
+  return {
+    quote,
+    summary: `ALI = $${quote.v.toFixed(2)}/${unit} (${exchange}) · ${totalCount} فلز دریافت شد`,
+  };
+}
+
+/**
+ * Parses MetalCharts `/v1/history/ALI` JSON into chronological [YYYY-MM-DD, close] tuples.
+ */
+export function parseMetalChartsHistory(json: unknown, limit = 400): [string, number][] {
+  const root = json as {
+    success?: boolean;
+    data?: Array<{ timestamp?: string; close?: number | string; price?: number | string }>;
+  };
+  if (!root || root.success === false || !Array.isArray(root.data)) return [];
+  const byDay = new Map<string, number>();
+  for (const row of root.data) {
+    const d = String(row.timestamp || '').slice(0, 10);
+    const val = Number(row.close ?? row.price);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(val) && val > 0) {
+      byDay.set(d, +val.toFixed(2));
+    }
+  }
+  return [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-limit);
+}

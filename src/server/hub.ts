@@ -11,6 +11,7 @@ import type {
 } from './types.ts';
 import {
   fetchFrankfurter,
+  fetchMetalCharts,
   fetchNews,
   fetchSinaHistories,
   fetchSinaRealtime,
@@ -24,6 +25,11 @@ import {
 function hasTwelveDataKey(): boolean {
   const k = (process.env.TWELVEDATA_API_KEY || '').trim();
   return Boolean(k && k !== 'MY_TWELVE_DATA_API_KEY');
+}
+
+function hasMetalChartsKey(): boolean {
+  const k = (process.env.METALCHARTS_API_KEY || '').trim();
+  return Boolean(k && k !== 'MY_METALCHARTS_API_KEY');
 }
 
 export class LiveMarketHub {
@@ -89,6 +95,18 @@ export class LiveMarketHub {
       instruments: ['EQ_AA', 'EQ_CENX', 'EQ_NHY', 'EQ_RUSAL', 'EQ_CHALCO', 'EQ_HONGQ', 'EQ_S32'],
       sourceUrl: 'https://twelvedata.com/pricing',
     },
+    metalcharts: {
+      id: 'metalcharts',
+      name: 'MetalCharts API (LME Aluminium)',
+      state: hasMetalChartsKey() ? 'warn' : 'off',
+      configured: hasMetalChartsKey(),
+      msg: hasMetalChartsKey()
+        ? 'در انتظار همگام‌سازی اولیه'
+        : 'کلید METALCHARTS_API_KEY در Secrets سرور تنظیم نشده است — پشتیبان فعال: Sina & Westmetall',
+      count: 0,
+      instruments: ['LME_3M'],
+      sourceUrl: 'https://api.metalcharts.org/v1/prices',
+    },
     tgju: {
       id: 'tgju',
       name: 'TGJU نرخ ارز ایران',
@@ -135,6 +153,7 @@ export class LiveMarketHub {
     });
 
     this.timers.push(setInterval(() => { void this.runAdapter('sina', false); }, 25_000));
+    this.timers.push(setInterval(() => { void this.runAdapter('metalcharts', false); }, 30_000));
     this.timers.push(setInterval(() => { void this.runAdapter('yahoo', false); }, 60_000));
     this.timers.push(setInterval(() => { void this.runAdapter('tgju', false); }, 3 * 60_000));
     this.timers.push(setInterval(() => { void this.runAdapter('news', false); }, 5 * 60_000));
@@ -162,6 +181,7 @@ export class LiveMarketHub {
   async refreshAll(withHistory = true): Promise<void> {
     await Promise.allSettled([
       this.runAdapter('sina', withHistory),
+      this.runAdapter('metalcharts', withHistory),
       this.runAdapter('westmetall', withHistory),
       this.runAdapter('frankfurter', withHistory),
       this.runAdapter('treasury', withHistory),
@@ -222,6 +242,19 @@ export class LiveMarketHub {
         updatedQuotes.push(...td.quotes);
         updatedHistories.push(...td.histories);
         st.detail = td.msg;
+      } else if (id === 'metalcharts') {
+        const mc = await fetchMetalCharts(withHistory);
+        st.configured = mc.configured;
+        if (!mc.configured) {
+          st.state = 'off';
+          st.msg = mc.msg;
+          st.detail = 'پشتیبان Sina & Westmetall برای LME_3M فعال است';
+          this.broadcastStatus();
+          return st;
+        }
+        updatedQuotes.push(...mc.quotes);
+        updatedHistories.push(...mc.histories);
+        st.detail = mc.msg;
       } else if (id === 'tgju') {
         const tg = await fetchTgju();
         updatedQuotes.push(...tg.quotes);
@@ -261,7 +294,7 @@ export class LiveMarketHub {
       st.count += updatedQuotes.length;
       if (id === 'treasury' && updatedQuotes[0]) {
         st.msg = `UST10 = ${updatedQuotes[0].v}% (${updatedQuotes[0].ts}) · ${st.detail || ''}`;
-      } else if (id === 'twelvedata' && st.detail) {
+      } else if ((id === 'twelvedata' || id === 'metalcharts') && st.detail) {
         st.msg = st.detail;
       } else {
         st.msg = `${updatedQuotes.length} نماد به‌روز شد`;

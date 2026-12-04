@@ -4,6 +4,8 @@ import {
   beijingToUtcMs,
   isSafePublicUrl,
   parseFiscalAvgRates,
+  parseMetalChartsHistory,
+  parseMetalChartsPrices,
   parseRssFeed,
   parseSinaDailyKline,
   parseSinaQuotes,
@@ -249,3 +251,52 @@ test('parseTwelveDataSeries sorts daily closes chronologically', () => {
   ]);
 });
 
+test('parseMetalChartsPrices extracts ALI LME_3M live quote with bid/ask/prev', () => {
+  const payload = {
+    success: true,
+    count: 13,
+    data: {
+      ALI: {
+        symbol: 'ALI',
+        price: 2845.23977,
+        change24h: 3.050119,
+        high24h: 2852.86135,
+        low24h: 2799.89227,
+        exchange: 'LME',
+        marketType: 'futures',
+        timestamp: '2026-12-04T16:51:41.038Z',
+        bid: 2843.1058,
+        ask: 2847.3737,
+        stale: false,
+        currency: 'USD',
+        unit: 'mt',
+      },
+    },
+  };
+  const parsed = parseMetalChartsPrices(payload);
+  assert.ok(parsed.quote);
+  assert.equal(parsed.quote.id, 'LME_3M');
+  assert.equal(parsed.quote.src, 'METALCHARTS');
+  assert.equal(parsed.quote.cad, 'rt');
+  assert.equal(parsed.quote.v, 2845.24);
+  assert.equal(parsed.quote.bid, 2843.11);
+  assert.equal(parsed.quote.ask, 2847.37);
+  assert.equal(parsed.quote.prev, 2842.19);
+  assert.match(parsed.summary, /ALI = \$2845\.24\/mt/);
+});
+
+test('parseMetalChartsHistory parses daily ALI history chronologically', () => {
+  const payload = {
+    success: true,
+    data: [
+      { timestamp: '2026-11-04T00:00:00.000Z', close: 3071.19498 },
+      { timestamp: '2026-11-02T00:00:00.000Z', close: 3093.94653 },
+      { timestamp: '2026-11-03T00:00:00.000Z', close: 3045.9711 },
+    ],
+  };
+  assert.deepEqual(parseMetalChartsHistory(payload), [
+    ['2026-11-02', 3093.95],
+    ['2026-11-03', 3045.97],
+    ['2026-11-04', 3071.19],
+  ]);
+});

@@ -1,6 +1,8 @@
 import type { CurvePayload, HistorySeries, MarketQuote, NewsArticle } from '../types.ts';
 import {
   parseFiscalAvgRates,
+  parseMetalChartsHistory,
+  parseMetalChartsPrices,
   parseRssFeed,
   parseSinaDailyKline,
   parseSinaQuotes,
@@ -446,3 +448,55 @@ export async function fetchTwelveData(withHistory: boolean): Promise<{
   };
 }
 
+export async function fetchMetalCharts(withHistory: boolean): Promise<{
+  configured: boolean;
+  quotes: MarketQuote[];
+  histories: HistorySeries[];
+  msg: string;
+}> {
+  const apiKey = (process.env.METALCHARTS_API_KEY || '').trim();
+  if (!apiKey || apiKey === 'MY_METALCHARTS_API_KEY') {
+    return {
+      configured: false,
+      quotes: [],
+      histories: [],
+      msg: 'کلید METALCHARTS_API_KEY در Secrets سرور تنظیم نشده است — پشتیبان فعال: Sina & Westmetall',
+    };
+  }
+
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    Accept: 'application/json',
+  };
+
+  const [pricesRes, histRes] = await Promise.allSettled([
+    fetchJson('https://api.metalcharts.org/v1/prices', headers, 10000),
+    withHistory ? fetchJson('https://api.metalcharts.org/v1/history/ALI', headers, 10000) : Promise.resolve(null),
+  ]);
+
+  if (pricesRes.status === 'rejected') {
+    throw pricesRes.reason instanceof Error
+      ? pricesRes.reason
+      : new Error('خطا در دریافت داده از MetalCharts');
+  }
+
+  const parsed = parseMetalChartsPrices(pricesRes.value);
+  if (!parsed.quote) {
+    throw new Error(parsed.summary || 'پاسخ معتبری از MetalCharts دریافت نشد');
+  }
+
+  const histories: HistorySeries[] = [];
+  if (withHistory && histRes.status === 'fulfilled' && histRes.value) {
+    const pts = parseMetalChartsHistory(histRes.value, 400);
+    if (pts.length) {
+      histories.push({ id: 'LME_3M', src: 'METALCHARTS', points: pts });
+    }
+  }
+
+  return {
+    configured: true,
+    quotes: [parsed.quote],
+    histories,
+    msg: parsed.summary,
+  };
+}

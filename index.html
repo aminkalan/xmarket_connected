@@ -150,11 +150,11 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 @media(max-width:700px){.tb-clocks{display:none}.mg-in{grid-template-columns:1fr}.t-table{font-size:11px}}
 @media print{#termbar,#simBanner{display:none}}
 /* Layout polish for 1440px+ desktop symmetry */
-.tb-row{gap:7px;padding:4px clamp(8px,1.4vw,22px)}
-.tb-cmd{flex:1 1 190px;min-width:170px}
-.tb-lights{gap:4px}
-.lt{padding:1px 6px;font-size:10px}
-.tb-clocks{gap:7px;font-size:10.5px}
+.tb-row{gap:6px;padding:4px clamp(8px,1.2vw,20px)}
+.tb-cmd{flex:1 1 140px;min-width:120px}
+.tb-lights{gap:3px}
+.lt{padding:1px 5px;font-size:9.5px}
+.tb-clocks{gap:6px;font-size:10px}
 .tabs{gap:2px;padding:4px}
 .tabs button{padding:5px 8px;font-size:12px;white-space:nowrap}
 #stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:9px;margin:12px 0}
@@ -527,7 +527,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   };
 
   const GROUPS = {LME:'بورس فلزات لندن', CHN:'چین · شانگهای · SMM', RAW:'مواد اولیه و حمل', PRM:'پریمیوم فیزیکی', MAC:'کلان و ارز', IRN:'ایران', EQT:'سهام تولیدکنندگان', DRV:'شاخص‌های محاسباتی زنده'};
-  const SRC_PRIORITY = {BBG:1, SINA:2, SHFE:2, GATEWAY:2, WESTMETALL:3, TREASURY:3, TWELVEDATA:3, TGJU:3, ECB:3, YAHOO:4, NAVASAN:4, CSV:4, HTTP:5, MANUAL:6, SIM:8, SNAPSHOT:9};
+  const SRC_PRIORITY = {BBG:1, METALCHARTS:2, SINA:2, SHFE:2, GATEWAY:2, WESTMETALL:3, TREASURY:3, TWELVEDATA:3, TGJU:3, ECB:3, YAHOO:4, NAVASAN:4, CSV:4, HTTP:5, MANUAL:6, SIM:8, SNAPSHOT:9};
   const FRESH = {rt:5*60e3, d:6*DAY, w:10*DAY, m:40*DAY, q:100*DAY};
 
   // Registry rules (thresholds transcribed from the file's 17-field register; ‘pct’ rules use daily history).
@@ -971,12 +971,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ---------- connection lights
-  const CONN = {GW:{state:'warn', msg:'در حال اتصال…'}, SINA:{state:'warn', msg:'LME 3M & SHFE'}, WM:{state:'warn', msg:'Westmetall LME'}, ECB:{state:'warn', msg:'Frankfurter ECB'}, UST:{state:'warn', msg:'US Treasury Yield Curve & Fiscal Data'}, YH:{state:'warn', msg:'Yahoo Finance'}, TD:{state:'off', msg:'Twelve Data (اختیاری)'}, TGJU:{state:'warn', msg:'TGJU ارز ایران'}, RSS:{state:'warn', msg:'Google News RSS'}, HTTP:{state:'off', msg:''}, SIM:{state:'off', msg:''}};
+  const CONN = {GW:{state:'warn', msg:'در حال اتصال…'}, SINA:{state:'warn', msg:'LME 3M & SHFE'}, MC:{state:'off', msg:'MetalCharts LME (اختیاری)'}, WM:{state:'warn', msg:'Westmetall LME'}, ECB:{state:'warn', msg:'Frankfurter ECB'}, UST:{state:'warn', msg:'US Treasury Yield Curve & Fiscal Data'}, YH:{state:'warn', msg:'Yahoo Finance'}, TD:{state:'off', msg:'Twelve Data (اختیاری)'}, TGJU:{state:'warn', msg:'TGJU ارز ایران'}, RSS:{state:'warn', msg:'Google News RSS'}, HTTP:{state:'off', msg:''}, SIM:{state:'off', msg:''}};
   function setConn(k, state, msg) { CONN[k] = Object.assign(CONN[k] || {}, {state, msg, t:Date.now()}); renderLights(); }
   function renderLights() {
     const n = unacked();
     const visibleLights = Object.entries(CONN).filter(([k, c]) => {
-      if (k === 'SIM' || k === 'HTTP' || k === 'TD') return c.state !== 'off';
+      if (k === 'SIM' || k === 'HTTP' || k === 'TD' || k === 'MC') return c.state !== 'off';
       return true;
     });
     $('connLights').innerHTML = visibleLights.map(([k, c]) => `<span class="lt ${k === 'SIM' && c.state === 'ok' ? 'sim ' : ''}${c.state}" data-go="conn" title="${H(c.msg || '')}"><i></i>${k}</span>`).join('') + (n ? `<span class="lt err" data-go="alerts" title="هشدار تأییدنشده"><i></i>ALRT ${n}</span>` : '');
@@ -1069,7 +1069,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function gwStatus(ad) {
     GW.adapters = ad || {};
-    const map = [['sina','SINA'],['westmetall','WM'],['frankfurter','ECB'],['treasury','UST'],['yahoo','YH'],['twelvedata','TD'],['tgju','TGJU'],['news','RSS']];
+    const map = [['sina','SINA'],['metalcharts','MC'],['westmetall','WM'],['frankfurter','ECB'],['treasury','UST'],['yahoo','YH'],['twelvedata','TD'],['tgju','TGJU'],['news','RSS']];
     for (const [k, l] of map) {
       const o = GW.adapters[k];
       if (o) setConn(l, o.state || 'warn', (o.name || k) + ': ' + (o.msg || o.state));
@@ -1522,7 +1522,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>`).join('');
     $('connGrid').innerHTML = `
-    <div class="conn"><h4>جریان لحظه‌ای سرور (WebSocket Gateway) <span class="lt ${CONN.GW.state}"><i></i>${CONN.GW.state}</span></h4><p>پخش زندهٔ داده‌های رایگان دریافت‌شده روی سرور (Sina، Westmetall، ECB، US Treasury، Yahoo، Twelve Data، TGJU، Google News RSS) به مرورگر بدون مشکل CORS.</p>
+    <div class="conn"><h4>جریان لحظه‌ای سرور (WebSocket Gateway) <span class="lt ${CONN.GW.state}"><i></i>${CONN.GW.state}</span></h4><p>پخش زندهٔ داده‌های دریافت‌شده روی سرور (Sina، MetalCharts، Westmetall، ECB، US Treasury، Yahoo، Twelve Data، TGJU، Google News RSS) به مرورگر بدون مشکل CORS.</p>
       <div class="formrow"><label style="flex:1">نشانی WebSocket<input id="gwUrl" class="ltr" style="width:100%" value="${H(CFG.gwUrl)}"></label><label>توکن<input id="gwToken" class="ltr" value="${H(CFG.gwToken)}" placeholder="اختیاری"></label></div>
       <div class="formrow"><button id="gwOn" class="primary">اتصال</button><button id="gwOff">قطع</button><label><input type="checkbox" id="gwAuto" ${CFG.gwAuto ? 'checked' : ''}>اتصال خودکار</label></div>
       <p class="num">msgs=${GW.msgs} · last=${GW.lastMsg ? A.age(Date.now() - GW.lastMsg) : '—'} · rtt=${Number.isFinite(GW.rtt) ? GW.rtt + 'ms' : '—'}</p><p>${H(CONN.GW.msg || '')}</p></div>
@@ -1530,16 +1530,17 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="conn"><h4>ECB / Frankfurter (پشتیبان مستقیم مرورگر) <span class="lt ${CONN.ECB.state}"><i></i>${CONN.ECB.state}</span></h4><p>نرخ مرجع روزانهٔ ECB برای USD/CNY و EUR/USD، بدون کلید و با CORS مستقیم مرورگر.</p><div class="formrow"><label><input type="checkbox" id="ecbOn" ${CFG.ecb ? 'checked' : ''}>فعال</label><button id="ecbNow">دریافت اکنون</button></div><p>${H(CONN.ECB.msg || '')}</p></div>
     <div class="conn"><h4>اتصال‌های سفارشی HTTP + پراکسی <span class="lt ${CONN.HTTP.state}"><i></i>${CONN.HTTP.state}</span></h4><p>${(CFG.custom || []).length} اتصال تعریف‌شده. در صورت خطای CORS مرورگر، درخواست به‌طور خودکار از طریق پراکسی سرور انجام می‌شود.</p><p>${H(CONN.HTTP.msg || '')}</p></div>
     <div class="conn"><h4>شبیه‌سازی (آزمون رابط) <span class="lt ${CONN.SIM.state === 'ok' ? 'sim ok' : 'off'}"><i></i>${CONN.SIM.state === 'ok' ? 'ON' : 'OFF'}</span></h4><p>تیک‌های گام تصادفی با برچسب SIM. ذخیره نمی‌شوند و هشدار رجیستر نمی‌سازند.</p><div class="formrow"><button id="simTog">${CFG.sim ? 'توقف شبیه‌سازی' : 'شروع شبیه‌سازی'}</button></div></div>`;
-    const trAd = ad.treasury || {}, tdAd = ad.twelvedata || {};
+    const trAd = ad.treasury || {}, tdAd = ad.twelvedata || {}, mcAd = ad.metalcharts || {};
     const ustV = S.value('UST10'), ustSrc = S.q.UST10 && S.q.UST10.best ? S.q.UST10.best.src : '—';
     const guidesEl = $('connGuides');
     if (guidesEl) {
       guidesEl.innerHTML = `<div class="lv-grid even">
         <div>
-          <h3 style="margin-top:0">۱) بازده خزانه ۱۰ ساله آمریکا (UST10) — رایگان و بدون کلید</h3>
+          <h3 style="margin-top:0">۱) بازده خزانه ۱۰ ساله آمریکا (UST10) و MetalCharts LME</h3>
           <div class="kvline"><span>مقدار زنده فعلی UST10</span><b>${f(ustV, 2)}% (${H(ustSrc)})</b></div>
           <div class="kvline"><span>نتیجه تست Treasury Fiscal Data</span><span>${H(trAd.detail || 'متصل — نرخ بهره میانگین ماهانه بدهی')}</span></div>
-          <p class="t-note" style="padding:6px 0">اندپوینت <code>avg_interest_rates</code> در <b>Treasury Fiscal Data</b> (رایگان و بدون کلید) میانگین نرخ بهره ماهانهٔ سبد اوراق خزانه را منتشر می‌کند (نه بازده روزانه بازار ۱۰ ساله). به همین دلیل، آداپتور سرور هم‌زمان <b>منحنی بازده روزانه رسمی خزانه آمریکا (Daily Par Yield Curve · ستون 10 Yr)</b> و گزارش <b>Fiscal Data</b> را واکشی و هر دو را با اولویت بالاتر از Yahoo Finance روی <code>UST10</code> می‌نشاند.</p>
+          <div class="kvline"><span>MetalCharts LME (<code>ALI → LME_3M</code>)</span><span>${mcAd.configured ? '<span class="pill-ok">کلید سرور فعال است</span>' : '<span class="pill-bad">کلید در Secrets نیست (پشتیبان: Sina/WM)</span>'}</span></div>
+          <p class="t-note" style="padding:6px 0">اندپوینت <code>avg_interest_rates</code> در <b>Treasury Fiscal Data</b> میانگین نرخ بهره ماهانهٔ سبد اوراق خزانه را منتشر می‌کند؛ بنابراین سرور هم‌زمان <b>Daily Par Yield Curve (10 Yr)</b> را نیز می‌خواند. برای فعال‌سازی منبع زندهٔ <b>MetalCharts</b> (با هدر سمت سرور <code>Authorization: Bearer</code>)، کلید را در پنل <b>Secrets</b> با نام <code>METALCHARTS_API_KEY</code> ذخیره کنید.</p>
         </div>
         <div>
           <h3 style="margin-top:0">۲) راهنمای گام‌به‌گام دریافت کلید رایگان Twelve Data و اتصال ۷ سهم</h3>
@@ -1699,7 +1700,7 @@ document.addEventListener('DOMContentLoaded', function () {
     Object.keys(S.q).forEach(patchNode); evalSignals();
     setInterval(renderClocks, 20e3); setInterval(() => { if (visiblePane() === 'alerts') renderSessions(); }, 30e3);
     setInterval(() => { Object.values(S.q).forEach(r => { if (r.best && !A.isDerived(r.id)) S.pick(r); }); A.ALL.forEach(x => updateRow(x.id, true)); renderStats(); }, 30e3); // ageing → STALE transitions
-    const foot = document.querySelector('footer span'); if (foot) foot.textContent = '۷ گزارش + ۳ کارپوشه + منابع دادهٔ زندهٔ رایگان (Sina، Westmetall، ECB، US Treasury، Yahoo Finance، Twelve Data، TGJU، Google News RSS) • هر عدد با منبع، زمان و وضعیت تازگی نمایش داده می‌شود.';
+    const foot = document.querySelector('footer span'); if (foot) foot.textContent = '۷ گزارش + ۳ کارپوشه + منابع دادهٔ زنده (Sina، MetalCharts، Westmetall، ECB، US Treasury، Yahoo Finance، Twelve Data، TGJU، Google News RSS) • هر عدد با منبع، زمان و وضعیت تازگی نمایش داده می‌شود.';
     goTab('live');
     bootstrapPull();
     ecbStart(); cuStart(); if (CFG.sim) simSet(true); if (CFG.gwAuto) gwConnect(); else setConn('GW', 'off', 'اتصال خودکار خاموش است');
