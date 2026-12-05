@@ -468,6 +468,20 @@ class LiveGraphController {
     this.cy.fit(undefined, 20);
   }
 
+  public resize(refit = false) {
+    if (!this.cy || !this.container) return;
+    requestAnimationFrame(() => {
+      if (!this.cy || !this.container) return;
+      if (this.container.offsetWidth > 20 && this.container.offsetHeight > 20) {
+        this.cy.resize();
+        if (refit) {
+          if (this.selectedNodeId) this.focusSelectedNeighborhood();
+          else this.cy.fit(undefined, 20);
+        }
+      }
+    });
+  }
+
   public zoomBy(factor: number) {
     if (!this.cy) return;
     const z = this.cy.zoom() * factor;
@@ -1029,6 +1043,7 @@ declare global {
       selectEdge: (id: string) => void;
       clearSelection: () => void;
       fit: () => void;
+      resize: (refit?: boolean) => void;
       zoomBy: (factor: number) => void;
     };
   }
@@ -1046,6 +1061,7 @@ if (typeof window !== 'undefined') {
     selectEdge: (id) => liveGraphController.selectEdge(id),
     clearSelection: () => liveGraphController.clearSelection(),
     fit: () => liveGraphController.fit(),
+    resize: (refit) => liveGraphController.resize(refit),
     zoomBy: (f) => liveGraphController.zoomBy(f),
   };
   window.dispatchEvent(new CustomEvent('alx-live-graph-ready'));

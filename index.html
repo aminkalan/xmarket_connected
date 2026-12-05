@@ -50,7 +50,7 @@ html[data-skin=atlas] #termbar{background:#12302a;border-bottom-color:#2c5a4c}
 .tb-clocks{display:flex;gap:10px;font:11px var(--mono);direction:ltr;flex-wrap:wrap}
 .clk b{color:#ffb547;font-weight:700}.clk small{color:#8e99a4;margin-left:4px}.clk em{font-style:normal;margin-left:4px;padding:0 4px;border-radius:2px;font-size:9.5px}
 .clk em.open{background:#0f3d26;color:#5cf0a0}.clk em.closed{background:#2a1414;color:#ff8f80}.clk em.brk{background:#2a220e;color:#ffd27a}
-.tb-sets{display:flex;gap:5px}.tb-sets select{background:#0d0d0d;color:#ffd9a0;border:1px solid #3a2a12;font-size:11px;min-height:26px;padding:1px 4px}
+.tb-sets{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}.tb-sets select{background:#0d0d0d;color:#ffd9a0;border:1px solid #3a2a12;font-size:11px;min-height:26px;padding:1px 4px}.tb-btn{background:#0d0d0d;color:#ffd9a0;border:1px solid #3a2a12;font-size:11px;min-height:26px;padding:1px 8px;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:4px}html[data-skin=atlas] .tb-sets select,html[data-skin=atlas] .tb-btn{background:#183e36;color:#eff4e8;border-color:#2c5a4c}.tb-btn[aria-pressed="true"]{background:var(--accent)!important;color:var(--accentfg)!important;border-color:var(--accent)!important}
 .tb-tape{overflow:hidden;white-space:nowrap;border-top:1px solid #1d1d1d;background:#070707;height:24px;position:relative}
 .tape-in{display:inline-block;padding-inline-start:100%;animation:tape 95s linear infinite;font:12px/24px var(--mono)}
 .tb-tape:hover .tape-in{animation-play-state:paused}
@@ -187,11 +187,68 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 .lg-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--muted)}
 .lg-swatch{display:inline-block;width:18px;height:0;border-bottom:2.5px solid;margin-inline-end:5px;vertical-align:middle}
 @media(max-width:1100px){.lg-layout{grid-template-columns:1fr}.lg-inspector{max-height:none}}
-</style><script id="alx-skin-boot">(function(){var d=document.documentElement,s='terminal';try{var c=JSON.parse(localStorage.getItem('alx.cfg.v2')||'{}');if(c.skin)s=c.skin}catch(e){}d.dataset.skin=s;if(s==='terminal')d.dataset.theme='dark'})();</script><body><div id="termbar"><div class="tb-row"><span class="tb-brand">ALX<b>TERMINAL</b></span><div class="tb-cmd"><span>⟩</span><input id="cmd" list="cmdList" autocomplete="off" spellcheck="false" dir="ltr" aria-label="خط فرمان" placeholder="LMAHDS03 Comdty GP · CURVE · ARB · MRG · ALRT LME_3M &lt; 2750 · HELP   ( / )"><datalist id="cmdList"></datalist></div><div id="connLights" class="tb-lights" aria-live="polite"></div><div id="clocks" class="tb-clocks"></div><div class="tb-sets"><select id="skinSel" aria-label="پوسته"><option value="terminal">پوستهٔ ترمینال</option><option value="atlas">پوستهٔ اطلس</option></select><select id="digitSel" aria-label="نوع ارقام"><option value="en">0-9</option><option value="fa">۰-۹</option></select></div></div><div id="tape" class="tb-tape" dir="ltr" aria-label="نوار قیمت"><div class="tape-in" id="tapeIn"></div></div></div><div id="simBanner" hidden>حالت شبیه‌سازی فعال است — اعداد با برچسب SIM واقعی نیستند و ذخیره نمی‌شوند.</div><header><div class="wrap"><div class="eyebrow"><span>اطلس فلزات پایه &nbsp; / &nbsp; میز تحلیل بازرگانی</span><b class="eng">MARKET INTELLIGENCE &nbsp; / &nbsp; LIVE TERMINAL &nbsp; / &nbsp; NETWORK EXPLORER</b><label class="theme-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>ظاهر داشبورد <select id="themeMode" aria-label="تم کل داشبورد"><option value="system">مطابق دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></div><div class="mast"><div><h1>رصدخانهٔ قیمت و حاشیهٔ آلومینیوم</h1><p>خرید از چین، تولید در ایران و قیمت‌گذاری جهانی • پایش لحظه‌ای بازار با اتصال به بلومبرگ و منابع عمومی، شبکهٔ متغیرها، شواهد و مدل‌های مالی در یک ترمینال.</p></div><div class="atom" dir="ltr"><sup>13</sup> Al</div></div></div></header><main class="wrap"><noscript>برای نمایش گراف تعاملی، فایل را در مرورگری با JavaScript فعال باز کنید.</noscript><div class="stats" id="stats"></div><nav class="tabs" aria-label="بخش‌های داشبورد"><button data-tab="live" class="tl">ترمینال زنده</button><button data-tab="curve" class="tl">منحنی و آربیتراژ</button><button data-tab="margin" class="tl">حاشیهٔ زنده</button><button data-tab="alerts" class="tl">هشدار و تقویم<span id="alertDot" class="alert-dot" hidden></span></button><button data-tab="news" class="tl">اخبار</button><button data-tab="conn" class="tl">اتصالات داده</button><button data-tab="livegraph" class="tl">شبکهٔ زندهٔ بازار</button><span class="tabsep" aria-hidden="true"></span><button data-tab="desk">میز تحلیل</button><button data-tab="map">شبکهٔ روابط</button><button data-tab="register">رجیستر شاخص‌ها</button><button data-tab="models">آبشار و سناریو</button><button data-tab="audit">تطبیق منابع</button><button data-tab="evidence">دفتر شواهد</button><button data-tab="lab">همبستگی</button><button data-tab="data">جداول مبنای ۰۰۲</button><button data-tab="guide">روش و پایش</button></nav>
+/* Full-viewport widescreen shell & professional fullscreen modes */
+.wrap{max-width:100%!important;width:100%;padding:0 clamp(10px,1.25vw,20px)}
+header .wrap{padding-top:10px;padding-bottom:12px}
+#stats{margin:10px 0;gap:9px}
+.tabs{margin-bottom:10px}
+.panel{margin-bottom:12px}
+#toast{z-index:95}
+.panel-full-btn{min-width:28px;font:700 13px var(--mono);padding:1px 7px!important;white-space:nowrap}
+.panel-full-btn[aria-pressed="true"],#lgFull[aria-pressed="true"],#full[aria-pressed="true"]{background:var(--accent)!important;color:var(--accentfg)!important;border-color:var(--accent)!important}
+@media(min-width:1101px){
+  #live .lv-grid{align-items:stretch}
+  #weiPanel{display:flex;flex-direction:column}
+  #weiPanel .t-scroll{flex:1 1 auto;max-height:clamp(420px,calc(100dvh - 360px),820px)}
+  #gpPanel{display:flex;flex-direction:column}
+  #gpPanel .t-chart{flex:1 1 auto;min-height:clamp(290px,calc(100dvh - 500px),640px);display:flex;flex-direction:column}
+  #gpPanel .t-chart svg{flex:1 1 auto;width:100%;height:100%}
+  .lg-canvas-wrap{height:clamp(540px,calc(100dvh - 250px),1120px)}
+  .lg-inspector{max-height:clamp(540px,calc(100dvh - 250px),1120px)}
+  .graphbox{height:clamp(500px,calc(100dvh - 270px),1120px)}
+  .inspect{max-height:clamp(500px,calc(100dvh - 270px),1120px)}
+  #newsList.t-scroll,#rawTable.scroll,#monitorTable.scroll{max-height:clamp(440px,calc(100dvh - 260px),1020px)}
+}
+html[data-focus="true"] header,html[data-fullscreen="true"] header,
+html[data-focus="true"] #stats,html[data-fullscreen="true"] #stats,
+html[data-focus="true"] .fontline,html[data-fullscreen="true"] .fontline,
+html[data-focus="true"] footer,html[data-fullscreen="true"] footer{display:none!important}
+html[data-focus="true"] main.wrap,html[data-fullscreen="true"] main.wrap{padding:8px clamp(8px,1vw,14px) 12px}
+html[data-focus="true"] .tabs,html[data-fullscreen="true"] .tabs{margin-bottom:8px}
+@media(min-width:1101px){
+  html[data-focus="true"] #weiPanel .t-scroll,html[data-fullscreen="true"] #weiPanel .t-scroll{max-height:clamp(420px,calc(100dvh - 210px),1200px)}
+  html[data-focus="true"] #gpPanel .t-chart,html[data-fullscreen="true"] #gpPanel .t-chart{min-height:clamp(320px,calc(100dvh - 350px),920px)}
+  html[data-focus="true"] .lg-canvas-wrap,html[data-fullscreen="true"] .lg-canvas-wrap{height:clamp(520px,calc(100dvh - 185px),1300px)}
+  html[data-focus="true"] .lg-inspector,html[data-fullscreen="true"] .lg-inspector{max-height:clamp(520px,calc(100dvh - 185px),1300px)}
+  html[data-focus="true"] .graphbox,html[data-fullscreen="true"] .graphbox{height:clamp(500px,calc(100dvh - 210px),1300px)}
+  html[data-focus="true"] .inspect,html[data-fullscreen="true"] .inspect{max-height:clamp(500px,calc(100dvh - 210px),1300px)}
+  html[data-focus="true"] #newsList.t-scroll,html[data-fullscreen="true"] #newsList.t-scroll,
+  html[data-focus="true"] #rawTable.scroll,html[data-fullscreen="true"] #rawTable.scroll,
+  html[data-focus="true"] #monitorTable.scroll,html[data-fullscreen="true"] #monitorTable.scroll{max-height:clamp(460px,calc(100dvh - 190px),1200px)}
+}
+html:fullscreen,html[data-fullscreen="true"]{background:var(--bg);min-height:100dvh}
+html[data-panel-full="true"] body{overflow:hidden}
+.is-panel-full{position:fixed!important;inset:0!important;z-index:60!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;background:var(--bg)!important;overflow:auto!important}
+#weiPanel.is-panel-full,#weiPanel:fullscreen,#gpPanel.is-panel-full,#gpPanel:fullscreen,#curvePrimaryPanel.is-panel-full,#curvePrimaryPanel:fullscreen{padding:0!important;background:var(--surface)!important;display:flex!important;flex-direction:column!important;height:100dvh!important;overflow:hidden!important}
+#weiPanel.is-panel-full .t-scroll,#weiPanel:fullscreen .t-scroll{max-height:none!important;flex:1 1 auto!important}
+#gpPanel.is-panel-full .t-chart,#gpPanel:fullscreen .t-chart{flex:1 1 auto!important;min-height:clamp(320px,calc(100dvh - 210px),1200px)!important}
+#curvePrimaryPanel.is-panel-full .t-chart,#curvePrimaryPanel:fullscreen .t-chart{min-height:clamp(280px,38dvh,560px)!important}
+#curvePrimaryPanel.is-panel-full .t-scroll,#curvePrimaryPanel:fullscreen .t-scroll{max-height:none!important;flex:1 1 auto!important}
+#livegraph.is-panel-full,#livegraph:fullscreen{padding:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:var(--bg)!important}
+#livegraph.is-panel-full>.t-panel,#livegraph:fullscreen>.t-panel{flex:1 1 auto!important;min-height:0!important;margin:0!important;border-radius:0!important;border:0!important;height:100%!important}
+#livegraph.is-panel-full .lg-layout,#livegraph:fullscreen .lg-layout{flex:1 1 auto!important;min-height:0!important}
+#livegraph.is-panel-full .lg-canvas-wrap,#livegraph:fullscreen .lg-canvas-wrap{height:100%!important;min-height:320px!important}
+#livegraph.is-panel-full .lg-inspector,#livegraph:fullscreen .lg-inspector{max-height:100%!important;height:100%!important}
+#map.is-panel-full,#map:fullscreen{padding:10px!important;display:flex!important;flex-direction:column!important;background:var(--bg)!important;overflow:auto!important}
+#map.is-panel-full .layout,#map:fullscreen .layout{flex:1 1 auto!important;min-height:0!important}
+#map.is-panel-full .workspace,#map:fullscreen .workspace{display:flex!important;flex-direction:column!important;height:100%!important}
+#map.is-panel-full .graphbox,#map:fullscreen .graphbox{flex:1 1 auto!important;min-height:360px!important;height:auto!important}
+#map.is-panel-full .inspect,#map:fullscreen .inspect{max-height:calc(100dvh - 105px)!important;height:100%!important}
+</style><script id="alx-skin-boot">(function(){var d=document.documentElement,s='terminal';try{var c=JSON.parse(localStorage.getItem('alx.cfg.v2')||'{}');if(c.skin)s=c.skin;if(c.focus)d.dataset.focus='true'}catch(e){}d.dataset.skin=s;if(s==='terminal')d.dataset.theme='dark'})();</script><body><div id="termbar"><div class="tb-row"><span class="tb-brand">ALX<b>TERMINAL</b></span><div class="tb-cmd"><span>⟩</span><input id="cmd" list="cmdList" autocomplete="off" spellcheck="false" dir="ltr" aria-label="خط فرمان" placeholder="LMAHDS03 Comdty GP · CURVE · ARB · MRG · ALRT LME_3M &lt; 2750 · HELP   ( / )"><datalist id="cmdList"></datalist></div><div id="connLights" class="tb-lights" aria-live="polite"></div><div id="clocks" class="tb-clocks"></div><div class="tb-sets"><button id="focusBtn" type="button" class="tb-btn" title="حالت تمرکز: پنهان‌سازی هدر و نوار آماری برای فضای بیشتر (Shift+Z)" aria-pressed="false">تمرکز</button><button id="fullAppBtn" type="button" class="tb-btn" title="تمام‌صفحه کردن کل ترمینال (F11 / FULL)" aria-pressed="false">⛶ تمام‌صفحه</button><select id="skinSel" aria-label="پوسته"><option value="terminal">پوستهٔ ترمینال</option><option value="atlas">پوستهٔ اطلس</option></select><select id="digitSel" aria-label="نوع ارقام"><option value="en">0-9</option><option value="fa">۰-۹</option></select></div></div><div id="tape" class="tb-tape" dir="ltr" aria-label="نوار قیمت"><div class="tape-in" id="tapeIn"></div></div></div><div id="simBanner" hidden>حالت شبیه‌سازی فعال است — اعداد با برچسب SIM واقعی نیستند و ذخیره نمی‌شوند.</div><header><div class="wrap"><div class="eyebrow"><span>اطلس فلزات پایه &nbsp; / &nbsp; میز تحلیل بازرگانی</span><b class="eng">MARKET INTELLIGENCE &nbsp; / &nbsp; LIVE TERMINAL &nbsp; / &nbsp; NETWORK EXPLORER</b><label class="theme-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>ظاهر داشبورد <select id="themeMode" aria-label="تم کل داشبورد"><option value="system">مطابق دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></div><div class="mast"><div><h1>رصدخانهٔ قیمت و حاشیهٔ آلومینیوم</h1><p>خرید از چین، تولید در ایران و قیمت‌گذاری جهانی • پایش لحظه‌ای بازار با اتصال به بلومبرگ و منابع عمومی، شبکهٔ متغیرها، شواهد و مدل‌های مالی در یک ترمینال.</p></div><div class="atom" dir="ltr"><sup>13</sup> Al</div></div></div></header><main class="wrap"><noscript>برای نمایش گراف تعاملی، فایل را در مرورگری با JavaScript فعال باز کنید.</noscript><div class="stats" id="stats"></div><nav class="tabs" aria-label="بخش‌های داشبورد"><button data-tab="live" class="tl">ترمینال زنده</button><button data-tab="curve" class="tl">منحنی و آربیتراژ</button><button data-tab="margin" class="tl">حاشیهٔ زنده</button><button data-tab="alerts" class="tl">هشدار و تقویم<span id="alertDot" class="alert-dot" hidden></span></button><button data-tab="news" class="tl">اخبار</button><button data-tab="conn" class="tl">اتصالات داده</button><button data-tab="livegraph" class="tl">شبکهٔ زندهٔ بازار</button><span class="tabsep" aria-hidden="true"></span><button data-tab="desk">میز تحلیل</button><button data-tab="map">شبکهٔ روابط</button><button data-tab="register">رجیستر شاخص‌ها</button><button data-tab="models">آبشار و سناریو</button><button data-tab="audit">تطبیق منابع</button><button data-tab="evidence">دفتر شواهد</button><button data-tab="lab">همبستگی</button><button data-tab="data">جداول مبنای ۰۰۲</button><button data-tab="guide">روش و پایش</button></nav>
 <section id="live" class="pane" hidden>
 <div class="lv-grid">
-<article class="panel t-panel" id="weiPanel"><div class="t-head"><b>WEI ⟩ مانیتور بازار</b><div class="t-tools"><span id="grpChips"></span><input id="weiQ" type="search" placeholder="فیلتر نماد / تیکر…" aria-label="فیلتر مانیتور"><button id="weiCsv" title="خروجی CSV از تابلوی فعلی">CSV</button></div></div><div class="t-scroll" id="weiWrap"><table class="t-table" id="weiTable"></table></div><div class="t-note" id="weiNote"></div></article>
-<article class="panel t-panel" id="gpPanel"><div class="t-head"><b id="gpTitle">GP ⟩</b><div class="t-tools"><select id="gpSel" aria-label="نماد نمودار"></select><span id="gpRanges" class="t-ranges"></span><label><input type="checkbox" id="gpMA20">MA20</label><label><input type="checkbox" id="gpMA50">MA50</label><select id="gpCmp" aria-label="سری مقایسه"></select></div></div><div id="gpChart" class="t-chart"></div><div id="gpStats" class="t-kv"></div><div class="t-foot"><button id="gpDetail">منشأ، کیفیت و ورود دستی</button><button id="gpMap">نمایش در شبکهٔ روابط</button><button id="gpAlert">＋ هشدار روی این نماد</button><button id="gpLab">انتقال تاریخچه به همبستگی</button></div></article>
+<article class="panel t-panel" id="weiPanel"><div class="t-head"><b>WEI ⟩ مانیتور بازار</b><div class="t-tools"><span id="grpChips"></span><input id="weiQ" type="search" placeholder="فیلتر نماد / تیکر…" aria-label="فیلتر مانیتور"><button id="weiCsv" title="خروجی CSV از تابلوی فعلی">CSV</button><button type="button" class="panel-full-btn" data-panelfull="weiPanel" title="تمام‌صفحه کردن مانیتور بازار" aria-label="تمام‌صفحه کردن مانیتور بازار" aria-pressed="false">⛶</button></div></div><div class="t-scroll" id="weiWrap"><table class="t-table" id="weiTable"></table></div><div class="t-note" id="weiNote"></div></article>
+<article class="panel t-panel" id="gpPanel"><div class="t-head"><b id="gpTitle">GP ⟩</b><div class="t-tools"><select id="gpSel" aria-label="نماد نمودار"></select><span id="gpRanges" class="t-ranges"></span><label><input type="checkbox" id="gpMA20">MA20</label><label><input type="checkbox" id="gpMA50">MA50</label><select id="gpCmp" aria-label="سری مقایسه"></select><button type="button" class="panel-full-btn" data-panelfull="gpPanel" title="تمام‌صفحه کردن نمودار قیمت" aria-label="تمام‌صفحه کردن نمودار قیمت" aria-pressed="false">⛶</button></div></div><div id="gpChart" class="t-chart"></div><div id="gpStats" class="t-kv"></div><div class="t-foot"><button id="gpDetail">منشأ، کیفیت و ورود دستی</button><button id="gpMap">نمایش در شبکهٔ روابط</button><button id="gpAlert">＋ هشدار روی این نماد</button><button id="gpLab">انتقال تاریخچه به همبستگی</button></div></article>
 </div>
 <div class="lv-grid3">
 <article class="panel t-panel"><div class="t-head"><b>SIG ⟩ سیگنال زندهٔ رجیستر</b><span id="sigCount" class="t-badge"></span></div><div class="t-scroll short" id="sigList"></div></article>
@@ -201,7 +258,7 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
 </section>
 <section id="curve" class="pane" hidden>
 <div class="lv-grid">
-<article class="panel t-panel"><div class="t-head"><b>CRV ⟩ ساختار منحنی LME و شانگهای</b><span id="curveMeta" class="t-badge"></span></div><div id="curveChart" class="t-chart"></div><div id="curveTable" class="t-scroll short"></div><div id="shfeCurveBox" class="t-body" style="border-top:1px solid var(--line)"></div><div class="t-note">نقاط هم‌تاریخ LME (Westmetall/Sina) و قراردادهای آتی آلومینیوم شانگهای (SHFE AL) به‌صورت زنده نمایش داده می‌شوند. نقطهٔ خاکستری تاریخ متفاوت دارد و برای استنتاج کانتانگو/بک‌واردیشن به کار نمی‌رود.</div></article>
+<article class="panel t-panel" id="curvePrimaryPanel"><div class="t-head"><b>CRV ⟩ ساختار منحنی LME و شانگهای</b><div class="t-tools"><span id="curveMeta" class="t-badge"></span><button type="button" class="panel-full-btn" data-panelfull="curvePrimaryPanel" title="تمام‌صفحه کردن ساختار منحنی" aria-label="تمام‌صفحه کردن ساختار منحنی" aria-pressed="false">⛶</button></div></div><div id="curveChart" class="t-chart"></div><div id="curveTable" class="t-scroll short"></div><div id="shfeCurveBox" class="t-body" style="border-top:1px solid var(--line)"></div><div class="t-note">نقاط هم‌تاریخ LME (Westmetall/Sina) و قراردادهای آتی آلومینیوم شانگهای (SHFE AL) به‌صورت زنده نمایش داده می‌شوند. نقطهٔ خاکستری تاریخ متفاوت دارد و برای استنتاج کانتانگو/بک‌واردیشن به کار نمی‌رود.</div></article>
 <article class="panel t-panel"><div class="t-head"><b>ARB ⟩ پنجرهٔ واردات و صادرات چین</b></div><div id="arbBox" class="t-body"></div></article>
 </div>
 <div class="lv-grid even">
@@ -258,6 +315,7 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
     <div class="t-tools">
       <span class="t-badge" id="lgSummary">در حال ساخت شبکه…</span>
       <button id="lgRelayout" class="primary">بازچینی شبکه</button>
+      <button type="button" class="panel-full-btn" data-panelfull="livegraph" title="تمام‌صفحه کردن شبکهٔ زنده" aria-label="تمام‌صفحه کردن شبکهٔ زنده" aria-pressed="false">⛶</button>
     </div>
   </div>
   <div class="lg-toolbar">
@@ -291,6 +349,7 @@ mark{background:#ff9f1c44;color:inherit;padding:0 2px;border-radius:2px}
         <button id="lgZoomIn" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">+</button>
         <button id="lgZoomOut" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button>
         <button id="lgFit" title="نمایش کل شبکه" aria-label="نمایش کل شبکه">⊡</button>
+        <button id="lgFull" type="button" title="تمام‌صفحه" aria-label="تمام‌صفحه" aria-pressed="false">⛶</button>
       </div>
       <div id="lgEmpty" class="lg-empty" hidden>
         <p>گره‌ای مطابق فیلتر یا جست‌وجوی فعلی یافت نشد.</p>
@@ -883,7 +942,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   const COMMANDS = {
     WEI:'live', MON:'live', TOP:'live', GP:'live', CURVE:'curve', FWD:'curve', CRV:'curve', ARB:'curve', SPRD:'curve',
     MRG:'margin', MARGIN:'margin', BE:'margin', ALRT:'alerts', ALERT:'alerts', EVTS:'alerts', CAL:'alerts', N:'news', NEWS:'news', TOP_NEWS:'news',
-    CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', GRAPH:'livegraph', LG:'livegraph', NETLIVE:'livegraph', MAP:'map', NET:'map', REG:'register', SIG:'live', DESK:'desk', AUD:'audit', EV:'evidence', LAB:'lab', MOD:'models', HELP:'help', H:'help'
+    CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', GRAPH:'livegraph', LG:'livegraph', NETLIVE:'livegraph', MAP:'map', NET:'map', REG:'register', SIG:'live', DESK:'desk', AUD:'audit', EV:'evidence', LAB:'lab', MOD:'models', HELP:'help', H:'help', FULL:'full', FS:'full', ZEN:'focus', FOCUS:'focus'
   };
   function parseCommand(raw) {
     const s = String(raw || '').trim().replace(/<GO>$/i, '').trim(); if (!s) return null;
@@ -947,7 +1006,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const H = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const LS = {get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota */ } }};
   const DEFAULT_WS_URL = (typeof location !== 'undefined' && location.host) ? `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws` : 'ws://127.0.0.1:3000/ws';
-  const DEF = {gwUrl:DEFAULT_WS_URL, gwToken:'', gwAuto:true, ecb:true, sim:false, digits:'en', skin:'terminal', sound:true, notify:false, regAlerts:true,
+  const DEF = {gwUrl:DEFAULT_WS_URL, gwToken:'', gwAuto:true, ecb:true, sim:false, digits:'en', skin:'terminal', focus:false, sound:true, notify:false, regAlerts:true,
     group:'ALL', gp:'LME_3M', gpRange:'6M', gpMA20:true, gpMA50:false, gpCmp:'', arb:{vat:13, duty:0, prem:0, misc:0}, mg:null, mgLinks:{bench:'LME_CASH', fob:'F4', pa:'F4'},
     custom:[], bbgMap:{}, keywords:'backwardation, squeeze, CBAM, Hormuz, sanction, Guinea, alumina, تحریم, آلومینا'};
   const CFG = Object.assign({}, DEF, LS.get('alx.cfg.v2', {}));
@@ -1319,7 +1378,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function niceTicks(mn, mx, n = 5) { const span = mx - mn || Math.abs(mx) || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0)), st = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => span / s <= n) || 10 * mag; const out = []; for (let v = Math.ceil(mn / st) * st; v <= mx + st * 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
   function autoDp(a) { const s = Math.abs(a.mx - a.mn); return s < 0.05 ? 4 : s < 2 ? 3 : s < 50 ? 2 : s < 1000 ? 1 : 0; }
   function chart(el, cfg) {
-    if (!el) return; const W = Math.max(300, el.clientWidth || 600), Hh = cfg.h || 260, mg = {l:cfg.left ? 56 : 8, r:62, t:16, b:22};
+    if (!el) return; const W = Math.max(300, el.clientWidth || 600), Hh = cfg.hAuto ? Math.max(cfg.h || 260, Math.floor((el.clientHeight || 0) - 4)) : (cfg.h || 260), mg = {l:cfg.left ? 56 : 8, r:62, t:16, b:22};
     const ser = (cfg.series || []).filter(s => s.pts && s.pts.length);
     if (!ser.length) { el.innerHTML = `<div class="t-empty">${H(cfg.empty || 'داده‌ای برای نمایش نیست.')}</div>`; return; }
     const xs = ser[0].pts.map(p => p[0]); let x0 = cfg.x0 != null ? Math.max(cfg.x0, Math.min(...xs)) : Math.min(...xs), x1 = Math.max(...ser.flatMap(s => s.pts.map(p => p[0]))); if (x1 <= x0) { x0 -= DAY / 2; x1 += DAY / 2; }
@@ -1382,7 +1441,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (CFG.gpCmp && CFG.gpCmp !== id && M[CFG.gpCmp]) { const c = intraday ? ((S.q[CFG.gpCmp] || {}).ticks || []) : S.series(CFG.gpCmp); if (c.length) ser.push({pts:c, color:'#7ee787', name:M[CFG.gpCmp].short + ' (محور چپ)', axis:'l', w:1.3, dp:M[CFG.gpCmp].dp}); }
     const rule = A.RULES.find(r => r.inst === id), hl = [];
     if (rule && rule.k === 'lvl') { if (rule.r) hl.push({v:rule.r[1], color:'var(--dn)', label:`${rule.reg} قرمز ${rule.r[0]}${A.fmtA(rule.r[1])}`}); if (rule.y) hl.push({v:rule.y[1], color:'#ffb547', label:`${rule.reg} زرد ${rule.y[0]}${A.fmtA(rule.y[1])}`}); if (rule.i) hl.push({v:rule.i[1], color:'#4fa3ff', label:`${rule.reg} ${rule.txt || ''}`}); }
-    chart(el, {series:ser, x0, h:290, left:ser.some(s => s.axis === 'l'), hlines:hl, ydp:m.dp > 2 ? m.dp : undefined, title:m.label, empty:'تاریخچه‌ای برای این نماد ذخیره نشده است؛ با Gateway، CSV یا ورود دستی پر می‌شود.'});
+    chart(el, {series:ser, x0, h:290, hAuto:true, left:ser.some(s => s.axis === 'l'), hlines:hl, ydp:m.dp > 2 ? m.dp : undefined, title:m.label, empty:'تاریخچه‌ای برای این نماد ذخیره نشده است؛ با Gateway، CSV یا ورود دستی پر می‌شود.'});
     const vals = daily.map(p => p[1]), v = S.value(id), [c, p] = chgOf(id), st = S.status(id), r = S.q[id] || {};
     const inR2 = x0 ? daily.filter(q => q[0] >= x0) : daily, hi = inR2.length ? Math.max(...inR2.map(q => q[1])) : NaN, lo = inR2.length ? Math.min(...inR2.map(q => q[1])) : NaN;
     const kv = [['آخرین', f(v, m.dp)], ['تغییر روز', `<span class="${cls(c)}">${fs(c, m.dp)} (${fs(p, 2, '%')})</span>`], ['بستهٔ قبل', f(S.prevClose(id), m.dp)], ['۱ هفته', fs(S.changeOver(id, 7), 1, '%')], ['۱ ماه', fs(S.changeOver(id, 30), 1, '%')], ['YTD', fs(S.ytd(id), 1, '%')],
@@ -1739,12 +1798,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (c.type === 'inst') { if (c.fn === 'ALRT') { CFG.gp = c.inst; goTab('alerts'); $('alInst').value = c.inst; return; } if (c.fn === 'MAP') { if (M[c.inst].node && typeof gotoNode === 'function') gotoNode(M[c.inst].node); return; } selectInst(c.inst, c.fn); return; }
     if (c.type === 'alert') { addRule({inst:c.inst, op:c.op, x:c.x, sev:'yellow', note:'از خط فرمان'}); return; }
     if (c.type === 'sim') { simSet(c.on); return; }
-    if (c.type === 'tab') { if (c.tab === 'help') { showHelp(); return; } if (c.tab === 'map' && c.arg && typeof gotoNode === 'function') { const raw2 = c.arg.toLowerCase(); if (by[raw2]) { gotoNode(raw2); return; } try { const n = Object.values(by).find(x => norm(x.label).includes(norm(c.arg))); if (n) { gotoNode(n.id); return; } } catch (e) { /* no graph */ } } goTab(c.tab); return; }
+    if (c.type === 'tab') { if (c.tab === 'help') { showHelp(); return; } if (c.tab === 'full') { toggleAppFullscreen(); return; } if (c.tab === 'focus') { toggleFocusMode(); return; } if (c.tab === 'map' && c.arg && typeof gotoNode === 'function') { const raw2 = c.arg.toLowerCase(); if (by[raw2]) { gotoNode(raw2); return; } try { const n = Object.values(by).find(x => norm(x.label).includes(norm(c.arg))); if (n) { gotoNode(n.id); return; } } catch (e) { /* no graph */ } } goTab(c.tab); return; }
     if (c.type === 'search') { try { const n = Object.values(by).find(x => norm(x.label).includes(norm(c.q))); if (n) { gotoNode(n.id); return; } } catch (e) { /* graph missing */ } toast2('فرمان یا نماد شناخته نشد؛ HELP را بزنید.'); }
   }
   function showHelp() {
     $('instDlgT').textContent = 'HELP ⟩ فرمان‌ها و میان‌برها';
-    const rows = [['LMAHDS03 Comdty GP', 'نمودار نماد با تیکر بلومبرگ'], ['LME_3M DES', 'منشأ، کیفیت داده و ورود دستی'], ['WEI / MON', 'مانیتور بازار'], ['CURVE / ARB / SPRD', 'منحنی، آربیتراژ و اسپردها'], ['MRG', 'حاشیهٔ زندهٔ ذوب'], ['ALRT', 'قواعد و دفتر هشدار'], ['ALRT LME_3M < 2750', 'افزودن سریع هشدار (عملگرها: > < XA XB CHG STALE)'], ['N / NEWS', 'جریان خبر'], ['CAL / EVTS', 'تقویم و جلسات'], ['CONN / DQ', 'اتصالات و کیفیت داده'], ['MAP برق  یا  MAP f3', 'رفتن به گره در شبکه'], ['REG · DESK · AUD · EV · LAB · MOD', 'تب‌های تحلیلی نسخهٔ اصلی'], ['SIM ON / SIM OFF', 'شبیه‌سازی برای آزمون رابط'], ['/  یا  Ctrl+K', 'رفتن به خط فرمان'], ['Esc', 'بستن پنجره']];
+    const rows = [['LMAHDS03 Comdty GP', 'نمودار نماد با تیکر بلومبرگ'], ['LME_3M DES', 'منشأ، کیفیت داده و ورود دستی'], ['WEI / MON', 'مانیتور بازار'], ['CURVE / ARB / SPRD', 'منحنی، آربیتراژ و اسپردها'], ['MRG', 'حاشیهٔ زندهٔ ذوب'], ['ALRT', 'قواعد و دفتر هشدار'], ['ALRT LME_3M < 2750', 'افزودن سریع هشدار (عملگرها: > < XA XB CHG STALE)'], ['N / NEWS', 'جریان خبر'], ['CAL / EVTS', 'تقویم و جلسات'], ['CONN / DQ', 'اتصالات و کیفیت داده'], ['MAP برق  یا  MAP f3', 'رفتن به گره در شبکه'], ['REG · DESK · AUD · EV · LAB · MOD', 'تب‌های تحلیلی نسخهٔ اصلی'], ['FULL / F11 / Shift+F', 'تمام‌صفحه کردن ترمینال'], ['ZEN / FOCUS / Shift+Z', 'حالت تمرکز (مخفی‌سازی هدر و نوار آماری)'], ['SIM ON / SIM OFF', 'شبیه‌سازی برای آزمون رابط'], ['/  یا  Ctrl+K', 'رفتن به خط فرمان'], ['Esc', 'بستن پنجره یا خروج از تمام‌صفحه']];
     $('instDlgB').innerHTML = `<table class="t-table"><tbody>${rows.map(([a, b]) => `<tr><td class="num"><b>${H(a)}</b></td><td>${H(b)}</td></tr>`).join('')}</tbody></table><p class="t-note">شناسه‌های قابل استفاده: ${A.ALL.map(x => x.id).join(' · ')}</p>`;
     showDlg();
   }
@@ -1831,7 +1890,30 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('keydown', e => { const tg = (e.target && e.target.tagName) || ''; if ((e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tg)) || (String(e.key).toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); cmd.focus(); cmd.select(); } });
     $('skinSel').value = CFG.skin; $('skinSel').onchange = () => { CFG.skin = $('skinSel').value; saveCfg(); applySkin(); };
     $('digitSel').value = CFG.digits; $('digitSel').onchange = () => { CFG.digits = $('digitSel').value; A.setDigits(CFG.digits); saveCfg(); buildWEI(); buildTape(); renderStats(); refreshVisible(); };
-    document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTimeout(() => refreshVisible(b.dataset.tab), 0); });
+    if ($('focusBtn')) $('focusBtn').onclick = () => toggleFocusMode();
+    if ($('fullAppBtn')) $('fullAppBtn').onclick = () => toggleAppFullscreen();
+    if ($('lgFull')) $('lgFull').onclick = () => togglePanelFull('livegraph');
+    document.addEventListener('click', e => {
+      const pfb = e.target.closest('[data-panelfull]');
+      if (pfb) { togglePanelFull(pfb.dataset.panelfull); return; }
+      const b = e.target.closest('[data-tab]');
+      if (b) setTimeout(() => refreshVisible(b.dataset.tab), 0);
+    });
+    document.addEventListener('fullscreenchange', () => syncFullState());
+    document.addEventListener('keydown', e => {
+      const tg = (e.target && e.target.tagName) || '';
+      const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tg);
+      if (e.key === 'F11') { e.preventDefault(); toggleAppFullscreen(); return; }
+      if (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && String(e.key).toLowerCase() === 'f') { e.preventDefault(); toggleAppFullscreen(); return; }
+      if (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && String(e.key).toLowerCase() === 'z') { e.preventDefault(); toggleFocusMode(); return; }
+      if (e.key === 'Escape') {
+        const dlgOpen = document.querySelector('dialog[open]');
+        if (dlgOpen) return;
+        const pf = document.querySelector('.is-panel-full');
+        if (pf) { e.preventDefault(); pf.classList.remove('is-panel-full'); syncFullState(); return; }
+        if (inAppFull) { e.preventDefault(); inAppFull = false; syncFullState(); }
+      }
+    });
     ['regQ', 'regSide', 'regStatus'].forEach(id => { const el = $(id); if (!el) return; el.addEventListener(id === 'regQ' ? 'input' : 'change', () => setTimeout(augmentRegister, 0)); });
     // Live Market Graph toolbar & inspector wiring
     if ($('lgLayout')) $('lgLayout').onchange = () => { if (window.AlxLiveGraph) window.AlxLiveGraph.setLayout($('lgLayout').value); };
@@ -1869,10 +1951,111 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', () => { clearTimeout(window.__alxRs); window.__alxRs = setTimeout(() => refreshVisible(), 250); });
   }
 
+  // ---------- Fullscreen & Focus mode (native Fullscreen API + iframe-safe viewport fallback)
+  let inAppFull = false;
+  function notifyViewportChange(refitGraphs) {
+    requestAnimationFrame(() => {
+      try { if (typeof refreshSize === 'function') refreshSize(); } catch (e) { /* map not mounted */ }
+      if (window.AlxLiveGraph) window.AlxLiveGraph.resize(!!refitGraphs);
+      refreshVisible();
+    });
+  }
+  function applyFocus(on) {
+    CFG.focus = !!on;
+    document.documentElement.dataset.focus = CFG.focus ? 'true' : '';
+    const b = $('focusBtn');
+    if (b) { b.setAttribute('aria-pressed', CFG.focus ? 'true' : 'false'); b.textContent = CFG.focus ? 'نمایش کامل' : 'تمرکز'; }
+    notifyViewportChange(false);
+  }
+  function toggleFocusMode(next) {
+    applyFocus(next !== undefined ? !!next : !CFG.focus);
+    saveCfg();
+  }
+  function syncFullState() {
+    const fsEl = document.fullscreenElement;
+    const appNativeFull = fsEl === document.documentElement || fsEl === document.body;
+    const isAppFull = appNativeFull || inAppFull;
+    document.documentElement.dataset.fullscreen = isAppFull ? 'true' : '';
+    const appBtn = $('fullAppBtn');
+    if (appBtn) {
+      appBtn.setAttribute('aria-pressed', isAppFull ? 'true' : 'false');
+      appBtn.textContent = isAppFull ? '⤢ خروج' : '⛶ تمام‌صفحه';
+    }
+    const anyPanelFull = !!document.querySelector('.is-panel-full') || (!!fsEl && fsEl !== document.documentElement && fsEl !== document.body);
+    document.documentElement.dataset.panelFull = document.querySelector('.is-panel-full') ? 'true' : '';
+    document.querySelectorAll('[data-panelfull]').forEach(btn => {
+      const target = $(btn.dataset.panelfull);
+      const active = !!target && (target.classList.contains('is-panel-full') || fsEl === target);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.textContent = active ? '⤢' : '⛶';
+    });
+    const lgActive = $('livegraph') && ($('livegraph').classList.contains('is-panel-full') || fsEl === $('livegraph'));
+    if ($('lgFull')) { $('lgFull').setAttribute('aria-pressed', lgActive ? 'true' : 'false'); $('lgFull').textContent = lgActive ? '⤢' : '⛶'; }
+    const mapActive = $('map') && ($('map').classList.contains('is-panel-full') || fsEl === $('map'));
+    if ($('full')) { $('full').setAttribute('aria-pressed', mapActive ? 'true' : 'false'); $('full').textContent = mapActive ? '⤢' : '⛶'; }
+    notifyViewportChange(anyPanelFull);
+  }
+  async function toggleAppFullscreen() {
+    if (document.fullscreenElement) {
+      try { await document.exitFullscreen(); } catch (e) { /* ignore */ }
+      inAppFull = false;
+      syncFullState();
+      return;
+    }
+    if (inAppFull) {
+      inAppFull = false;
+      syncFullState();
+      return;
+    }
+    document.querySelectorAll('.is-panel-full').forEach(x => x.classList.remove('is-panel-full'));
+    try {
+      if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+        syncFullState();
+        return;
+      }
+    } catch (e) { /* blocked in iframe/sandbox — fall through to viewport fullscreen */ }
+    inAppFull = true;
+    syncFullState();
+  }
+  async function togglePanelFull(id) {
+    const el = $(id);
+    if (!el) return;
+    if (document.fullscreenElement === el) {
+      try { await document.exitFullscreen(); } catch (e) { /* ignore */ }
+      syncFullState();
+      return;
+    }
+    if (el.classList.contains('is-panel-full')) {
+      el.classList.remove('is-panel-full');
+      syncFullState();
+      return;
+    }
+    document.querySelectorAll('.is-panel-full').forEach(x => x.classList.remove('is-panel-full'));
+    const fsEl = document.fullscreenElement;
+    if (fsEl === document.documentElement || fsEl === document.body) {
+      el.classList.add('is-panel-full');
+      syncFullState();
+      return;
+    }
+    if (fsEl) {
+      try { await document.exitFullscreen(); } catch (e) { /* ignore */ }
+    }
+    try {
+      if (document.fullscreenEnabled && el.requestFullscreen) {
+        await el.requestFullscreen();
+        syncFullState();
+        return;
+      }
+    } catch (e) { /* blocked in iframe/sandbox — fall through to panel overlay fullscreen */ }
+    el.classList.add('is-panel-full');
+    syncFullState();
+  }
+
   // ---------- Boot
   function boot() {
     const prevTheme = window.onAtlasTheme; window.onAtlasTheme = function (th, mode) { if (th === 'light' && CFG.skin === 'terminal') { CFG.skin = 'atlas'; saveCfg(); document.documentElement.dataset.skin = 'atlas'; $('skinSel').value = 'atlas'; } if (typeof prevTheme === 'function') prevTheme(th, mode); if (window.AlxLiveGraph) window.AlxLiveGraph.refreshTheme(); };
-    applySkin(); buildTape(); buildWEI(); buildGPControls(); wire(); renderStats(); renderLights(); renderClocks(); renderSrcLinks(); fixLabels();
+    applySkin(); applyFocus(!!CFG.focus); syncFullState(); buildTape(); buildWEI(); buildGPControls(); wire(); renderStats(); renderLights(); renderClocks(); renderSrcLinks(); fixLabels();
     Object.keys(S.q).forEach(patchNode); evalSignals();
     setInterval(renderClocks, 20e3); setInterval(() => { if (visiblePane() === 'alerts') renderSessions(); }, 30e3);
     setInterval(() => { Object.values(S.q).forEach(r => { if (r.best && !A.isDerived(r.id)) S.pick(r); }); A.ALL.forEach(x => updateRow(x.id, true)); renderStats(); }, 30e3); // ageing → STALE transitions
@@ -1882,7 +2065,7 @@ document.addEventListener('DOMContentLoaded', function () {
     bootstrapPull();
     ecbStart(); cuStart(); if (CFG.sim) simSet(true); if (CFG.gwAuto) gwConnect(); else setConn('GW', 'off', 'اتصال خودکار خاموش است');
   }
-  window.ALX_UI = {S, CFG, feed, runCmd, openInst, selectInst, gwConnect, gwClose, simSet, fireAlert, refreshVisible, _gw:gwHandle, _flush:flush, _toLab:toLab, _augment:augmentRegister};
+  window.ALX_UI = {S, CFG, feed, runCmd, openInst, selectInst, gwConnect, gwClose, simSet, fireAlert, refreshVisible, toggleAppFull:toggleAppFullscreen, togglePanelFull, toggleFocus:toggleFocusMode, _gw:gwHandle, _flush:flush, _toLab:toLab, _augment:augmentRegister};
   boot();
 });
 </script>
@@ -1959,7 +2142,7 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(refreshSize).observe(s
 function updateRouteStatus(){let t=$('pathResult');if(!trace){t.textContent=pathInfo||'مبدأ و مقصد را انتخاب کنید. جست‌وجو در کل شبکه با فیلتر نوع و علامت فعلی انجام می‌شود.';return}if(view!=='trace'&&pathInfo){t.textContent=pathInfo;return}t.innerHTML=`<b>${fa(trace.edges.length)} گام</b> · `+trace.nodes.map((id,i)=>`<button class="crumb" data-hop="${id}">${esc(by[id].label)}</button>`+(i<trace.edges.length?` <b>${getEdge(trace.edges[i])?.k==='c'?'↔':'←'}</b> `:'')).join('')+'<div class="fine">کوتاه‌ترین مسیر برحسب تعداد یال است، نه شدت اثر. وجود مسیر، اثر علّی یا پیش‌بینی عددی را ثابت نمی‌کند.</div>'}
 function computePath(){let start=$('pathFrom').value,end=$('pathTo').value,policy=$('pathPolicy').value,k=$('kind').value,s=$('sign').value;if(start===end){pathInfo='مبدأ و مقصد باید متفاوت باشند.';$('pathResult').textContent=pathInfo;return}let result=shortestRoute(start,end,edgeList(),policy,k,s);if(!result){pathInfo='در جهت و نوع روابط انتخابی مسیری پیدا نشد. جهت، نوع مسیر یا فیلتر علامت را بررسی کنید.';$('pathResult').textContent=pathInfo;return}checkpoint();trace={...result,policy,kind:k,sign:s};view='trace';sel=start;eid=null;selectionTouched=false;pathInfo='';$('layoutMode').value='ordered';opts();draw(true);inspect()}
 $('layoutMode').onchange=()=>{draw(true);inspect()};$('highlight').onchange=graphStyles;$('depth').onchange=()=>{draw(true);inspect()};$('backView').onclick=()=>navHistory(true);$('nextView').onclick=()=>navHistory(false);$('focusView').onclick=()=>{if(sel)gotoNode(sel)};$('resetArrangement').onclick=()=>{cachedMaps.delete(modelKey);draw(true)};$('pathBtn').onclick=computePath;let allOpts=N.map(n=>opt(n.id,n.label+' · '+n.id)).join('');$('pathFrom').innerHTML=allOpts;$('pathTo').innerHTML=allOpts;$('pathFrom').value='alprice';$('pathTo').value='domargin';$('useFrom').onclick=()=>{if(sel)$('pathFrom').value=sel};$('useTo').onclick=()=>{if(sel)$('pathTo').value=sel};$('swapPath').onclick=()=>{let v=$('pathFrom').value;$('pathFrom').value=$('pathTo').value;$('pathTo').value=v};$('pathResult').addEventListener('click',e=>{let id=e.target.closest('[data-hop]')?.dataset.hop;if(id){if(!curNodes.includes(id)){gotoNode(id);return}sel=id;eid=null;selectionTouched=true;centerNode(id);graphStyles();inspect()}});
-$('zoomIn').onclick=()=>zoomAt(1.35);$('zoomOut').onclick=()=>zoomAt(1/1.35);$('fit').onclick=fitGraph;$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('map').requestFullscreen()}catch{toast('تمام‌صفحه در این مرورگر فعال نیست.')}};sv.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;let d=56;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=','f','F','Escape'].includes(e.key)){e.preventDefault();if(e.key.startsWith('Arrow'))setCam(camera.x+(e.key==='ArrowLeft'?d:e.key==='ArrowRight'?-d:0),camera.y+(e.key==='ArrowUp'?d:e.key==='ArrowDown'?-d:0),camera.k);else if(e.key==='-'||e.key==='+'||e.key==='=')zoomAt(e.key==='-'?.8:1.25);else if(e.key==='Escape'){eid=null;selectionTouched=false;graphStyles();inspect()}else fitGraph()}});
+$('zoomIn').onclick=()=>zoomAt(1.35);$('zoomOut').onclick=()=>zoomAt(1/1.35);$('fit').onclick=fitGraph;$('full').onclick=async()=>{if(window.ALX_UI&&window.ALX_UI.togglePanelFull){window.ALX_UI.togglePanelFull('map');return}const m=$('map');if(m.classList.contains('is-panel-full')){m.classList.remove('is-panel-full');refreshSize();return}try{if(document.fullscreenElement)await document.exitFullscreen();else await m.requestFullscreen()}catch{m.classList.add('is-panel-full');refreshSize()}};sv.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;let d=56;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=','f','F','Escape'].includes(e.key)){e.preventDefault();if(e.key.startsWith('Arrow'))setCam(camera.x+(e.key==='ArrowLeft'?d:e.key==='ArrowRight'?-d:0),camera.y+(e.key==='ArrowUp'?d:e.key==='ArrowDown'?-d:0),camera.k);else if(e.key==='-'||e.key==='+'||e.key==='=')zoomAt(e.key==='-'?.8:1.25);else if(e.key==='Escape'){eid=null;selectionTouched=false;graphStyles();inspect()}else fitGraph()}});
 
 function evBtn(ev){let n=+ev.slice(1);return ev[0]==='T'?`<button class="ref" data-table="${n}">${esc(T[n].title)}</button>`:`<button class="ref" data-para="${n}">بند ${fa(n+1)} از متن</button>`}
 function inspect(){let el=$('inspector');if(eid){let e=getEdge(eid);if(!e)return;el.innerHTML=`<div class="fields"><span class="badge">شناسنامهٔ رابطه</span><div class="flow"><b>${esc(by[e.a].label)}</b> ${e.k==='c'?'و':'به'} <b>${esc(by[e.b].label)}</b></div><div class="meta"><span>${kinds[e.k]}</span><span>${signs[e.s]}</span></div><p class="space">${esc(e.ex)}</p><p class="fine space">${e.k==='c'?(eid==='local'?'ضریب محاسبه‌شده؛ این جلسه و فایل کاربر.':'همبستگی نقل‌شده؛ نه محاسبهٔ این داشبورد و نه علیت.'):e.k==='f'?'علامت برای تعریف و قیود درج‌شده، با ثابت بودن سایر اجزا است.':e.k==='m'?'مسیر اقتصادیِ تفسیری؛ علت و اندازهٔ اثر با داده‌های فایل تخمین زده نشده است.':'فلش یعنی ورودیِ محاسبه یا تصمیم، نه اثر علّی روی قیمت آینده.'}</p><div class="sub"><h3>کاوش دو سر رابطه</h3><div class="neighbors">${button(e.a)}${button(e.b)}</div></div>${eid==='local'?'':`<div class="sub"><h3>زمینهٔ شواهد در فایل</h3>${[...new Set([...by[e.a].ev,...by[e.b].ev])].map(evBtn).join('')}</div>`}</div>`;return}let n=by[sel];if(!n){el.innerHTML='';return}let links=edgeList(),grp=(id,mode)=>links.filter(e=>mode==='c'?e.k==='c'&&(e.a===id||e.b===id):e.k!=='c'&&(mode==='in'?e.b===id:e.a===id));let groups=[['in','ورودی‌ها و عوامل اثرگذار'],['out','خروجی‌ها و موارد اثرپذیر'],['c','همبستگی‌های بی‌جهت']];el.innerHTML=`<div class="fields"><div class="meta"><span><i class="dot" style="background:${G[n.g][1]}"></i> ${G[n.g][0]}</span><b class="eng">${n.id.toUpperCase()}</b></div><h2 class="space">${esc(n.label)}</h2><div class="bigval">${esc(n.val)}</div><p>${esc(n.note)}</p><button class="primary space" data-node="${n.id}">تمرکز روی همسایه‌ها</button>${groups.map(([key,h])=>{let es=grp(n.id,key);return es.length?`<div class="sub"><h3>${h} · ${fa(es.length)}</h3><div class="neighbors">${es.map(e=>`<button data-insedge="${e.id}" title="توضیح رابطه">${esc(by[e.a===n.id?e.b:e.a].label)} <bdi>${e.s==='0'?'·':e.s==='?'?'؟':e.s}</bdi></button>`).join('')}</div></div>`:''}).join('')}<div class="sub"><h3>ردیابی در گزارش</h3>${n.ev.map(evBtn).join('')}</div>${n.src.length?`<div class="sub"><h3>پیوندهای نقل‌شده در فایل</h3>${refs(n.src)}</div>`:''}</div>`}

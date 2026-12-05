@@ -7,7 +7,7 @@ import {
   extractNewsEntitiesAndSentiment,
   type LiveInstrumentSnapshot,
   type LiveNewsArticle,
-} from './liveGraphModel';
+} from './liveGraphModel.ts';
 
 function makeSeries(base: number, deltas: number[]): Array<[string, number]> {
   const out: Array<[string, number]> = [];
