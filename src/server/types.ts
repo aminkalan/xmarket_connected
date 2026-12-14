@@ -41,6 +41,7 @@ export interface NewsArticle {
   src: string;
   url: string;
   summary: string;
+  priority?: number;
 }
 
 export interface AdapterStatus {

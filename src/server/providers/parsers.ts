@@ -371,6 +371,65 @@ export function parseRssFeed(xml: string, fallbackSource = 'RSS'): NewsArticle[]
 }
 
 /**
+ * Parses GDELT `doc` API article lists (`mode=artlist&format=json`), used as a
+ * JSON news fallback where RSS feeds are blocked.
+ */
+export function parseGdeltArticles(json: unknown): NewsArticle[] {
+  const root = json as {
+    articles?: Array<{ url?: string; title?: string; seendate?: string; domain?: string }>;
+  };
+  const rows = Array.isArray(root?.articles) ? root.articles : [];
+  const out: NewsArticle[] = [];
+
+  for (const row of rows) {
+    const title = String(row.title || '').trim();
+    if (!title) continue;
+    const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(String(row.seendate || '').trim());
+    const t = m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`) : NaN;
+    const url = String(row.url || '');
+    out.push({
+      t: Number.isFinite(t) ? t : Date.now(),
+      title,
+      src: String(row.domain || 'GDELT'),
+      url: /^https?:\/\//i.test(url) ? url : '',
+      summary: '',
+    });
+  }
+
+  return out;
+}
+
+/**
+ * Parses Yahoo Finance search results (`/v1/finance/search`) into NewsArticle items.
+ */
+export function parseYahooNews(json: unknown, fallbackSource = 'Yahoo Finance'): NewsArticle[] {
+  const root = json as {
+    news?: Array<{
+      title?: string;
+      link?: string;
+      publisher?: string;
+      providerPublishTime?: number;
+    }>;
+  };
+  const rows = Array.isArray(root?.news) ? root.news : [];
+  const out: NewsArticle[] = [];
+  for (const row of rows) {
+    const title = String(row.title || '').trim();
+    if (!title) continue;
+    const ts = Number(row.providerPublishTime);
+    const link = String(row.link || '');
+    out.push({
+      t: Number.isFinite(ts) && ts > 0 ? ts * 1000 : Date.now(),
+      title,
+      src: String(row.publisher || fallbackSource),
+      url: /^https?:\/\//i.test(link) ? link : '',
+      summary: '',
+    });
+  }
+  return out;
+}
+
+/**
  * SSRF guard for custom HTTP/JSON proxy connectors.
  */
 export function isSafePublicUrl(rawUrl: string): boolean {
@@ -716,7 +775,7 @@ export function parseMetalChartsPrices(json: unknown): {
     high: Number.isFinite(high) && high > 0 ? +high.toFixed(2) : undefined,
     low: Number.isFinite(low) && low > 0 ? +low.toFixed(2) : undefined,
     prev: computedPrev !== undefined ? +computedPrev.toFixed(2) : undefined,
-    note: `MetalCharts (${exchange} ${ali.symbol || 'ALI'} · ${currency}/${unit})`,
+    note: `Metal prices by MetalCharts (${exchange} ${ali.symbol || 'ALI'} · ${currency}/${unit}) · metalcharts.org`,
   };
 
   return {
@@ -743,4 +802,134 @@ export function parseMetalChartsHistory(json: unknown, limit = 400): [string, nu
     }
   }
   return [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-limit);
+}
+
+/**
+ * Parses a single-series FRED CSV (`observation_date,SERIES`) into chronological points.
+ * FRED marks missing observations with `.`.
+ */
+export function parseFredCsv(csv: string, limit = 400): [string, number][] {
+  const lines = String(csv || '')
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .split(/\r?\n/);
+  const byDay = new Map<string, number>();
+  for (let i = 1; i < lines.length; i++) {
+    const [rawDate, rawVal] = lines[i].split(',');
+    const d = (rawDate || '').trim();
+    const v = Number((rawVal || '').trim());
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(v) && v > 0) {
+      byDay.set(d, v);
+    }
+  }
+  return [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-limit);
+}
+
+interface CnbcQuoteItem {
+  symbol?: string;
+  name?: string;
+  last?: string;
+  change?: string;
+  change_pct?: string;
+  open?: string;
+  high?: string;
+  low?: string;
+  previous_day_closing?: string;
+  last_time?: string;
+  realTime?: string;
+  exchange?: string;
+  currencyCode?: string;
+}
+
+/**
+ * Parses CNBC `restQuote` JSON (`FormattedQuoteResult.FormattedQuote`).
+ * Covers exchange-traded futures (e.g. CME aluminium `@AL.1`) and equities.
+ */
+export function parseCnbcQuotes(json: unknown, symbolToId: Record<string, string>): MarketQuote[] {
+  const root = json as { FormattedQuoteResult?: { FormattedQuote?: CnbcQuoteItem[] | CnbcQuoteItem } };
+  const raw = root?.FormattedQuoteResult?.FormattedQuote;
+  const list = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  const num = (s?: string): number =>
+    Number(String(s ?? '').replace(/[,%+\s]/g, '').trim());
+
+  const quotes: MarketQuote[] = [];
+  for (const item of list) {
+    const sym = String(item.symbol || '');
+    const id = symbolToId[sym];
+    if (!id) continue;
+
+    const last = num(item.last);
+    if (!Number.isFinite(last) || last <= 0) continue;
+
+    const open = num(item.open);
+    const high = num(item.high);
+    const low = num(item.low);
+    const prev = num(item.previous_day_closing);
+    const realTime = item.realTime === 'true';
+    const rawDate = String(item.last_time || '').slice(0, 10);
+    const ts = realTime
+      ? Date.now()
+      : /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+        ? Date.parse(`${rawDate}T21:00:00Z`)
+        : Date.now();
+
+    quotes.push({
+      id,
+      v: last,
+      ts: Number.isFinite(ts) ? ts : Date.now(),
+      src: 'CNBC',
+      cad: realTime ? 'rt' : 'd',
+      open: Number.isFinite(open) && open > 0 ? open : undefined,
+      high: Number.isFinite(high) && high > 0 ? high : undefined,
+      low: Number.isFinite(low) && low > 0 ? low : undefined,
+      prev: Number.isFinite(prev) && prev > 0 ? prev : undefined,
+      note: `CNBC (${item.name || sym}${item.exchange ? ' · ' + item.exchange : ''})`,
+    });
+  }
+
+  return quotes;
+}
+
+export interface ShfeContract {
+  month: string;
+  settlement: number;
+  close: number;
+  openInterest: number;
+  volume: number;
+}
+
+/**
+ * Parses the official SHFE daily futures JSON (`/data/tradedata/future/dailydata/kxYYYYMMDD.dat`),
+ * keeping the `al` (aluminium) and `ao` (alumina) contract groups.
+ */
+export function parseShfeDaily(json: unknown): { al: ShfeContract[]; ao: ShfeContract[] } {
+  const root = json as { o_curinstrument?: Array<Record<string, unknown>> };
+  const rows = Array.isArray(root?.o_curinstrument) ? root.o_curinstrument : [];
+  const al: ShfeContract[] = [];
+  const ao: ShfeContract[] = [];
+
+  for (const row of rows) {
+    const group = String(row.PRODUCTGROUPID ?? '').trim().toLowerCase();
+    if (group !== 'al' && group !== 'ao') continue;
+    const rawMonth = String(row.DELIVERYMONTH ?? '').trim();
+    if (!/^\d{4}$/.test(rawMonth)) continue;
+
+    const settlement = Number(row.SETTLEMENTPRICE);
+    const close = Number(row.CLOSEPRICE);
+    const price = Number.isFinite(settlement) && settlement > 0 ? settlement : close;
+    if (!Number.isFinite(price) || price <= 0) continue;
+
+    const oi = Number(row.OPENINTEREST);
+    const vol = Number(row.VOLUME);
+    const contract: ShfeContract = {
+      month: `20${rawMonth.slice(0, 2)}-${rawMonth.slice(2)}`,
+      settlement: Number.isFinite(settlement) && settlement > 0 ? settlement : price,
+      close: Number.isFinite(close) && close > 0 ? close : price,
+      openInterest: Number.isFinite(oi) && oi > 0 ? oi : 0,
+      volume: Number.isFinite(vol) && vol > 0 ? vol : 0,
+    };
+    (group === 'al' ? al : ao).push(contract);
+  }
+
+  return { al, ao };
 }

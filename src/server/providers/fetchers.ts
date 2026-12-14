@@ -1,6 +1,11 @@
-import type { CurvePayload, HistorySeries, MarketQuote, NewsArticle } from '../types.ts';
+import type { CurvePoint, CurvePayload, HistorySeries, MarketQuote, NewsArticle } from '../types.ts';
 import {
+  parseCnbcQuotes,
   parseFiscalAvgRates,
+  parseFredCsv,
+  parseGdeltArticles,
+  parseShfeDaily,
+  parseYahooNews,
   parseMetalChartsHistory,
   parseMetalChartsPrices,
   parseRssFeed,
@@ -15,14 +20,20 @@ import {
 } from './parsers.ts';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+const BOT_UA = 'Mozilla/5.0 (compatible; AluminiumTerminal/1.0)';
 
-async function fetchText(url: string, headers: Record<string, string> = {}, timeoutMs = 10000): Promise<string> {
+async function fetchText(
+  url: string,
+  headers: Record<string, string> = {},
+  timeoutMs = 10000,
+  ua = UA
+): Promise<string> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       signal: ctrl.signal,
-      headers: { 'User-Agent': UA, ...headers },
+      headers: { 'User-Agent': ua, ...headers },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.text();
@@ -87,13 +98,18 @@ export async function fetchSinaHistories(): Promise<HistorySeries[]> {
       src: 'SHFE:SINA',
     },
   ];
-  const results = await Promise.allSettled(
-    jobs.map(async (j) => {
-      const text = await fetchText(j.url, { Referer: 'https://finance.sina.com.cn/' }, 12000);
-      const points = parseSinaDailyKline(text, 400);
-      return { id: j.id, src: j.src, points } as HistorySeries;
-    })
-  );
+  const results: Array<PromiseSettledResult<HistorySeries>> = [];
+  for (const job of jobs) {
+    results.push(
+      ...(await Promise.allSettled([
+        (async () => {
+          const text = await fetchText(job.url, { Referer: 'https://finance.sina.com.cn/' }, 12000);
+          const points = parseSinaDailyKline(text, 400);
+          return { id: job.id, src: job.src, points } as HistorySeries;
+        })(),
+      ]))
+    );
+  }
   return results
     .filter((r): r is PromiseFulfilledResult<HistorySeries> => r.status === 'fulfilled' && r.value.points.length > 0)
     .map((r) => r.value);
@@ -195,15 +211,23 @@ export async function fetchYahoo(withHistory: boolean): Promise<{
   histories: HistorySeries[];
 }> {
   const range = withHistory ? '1y' : '5d';
-  const results = await Promise.allSettled(
-    YAHOO_MAP.map(async (item) => {
-      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=${range}&interval=1d`;
-      const json = await fetchJson(url, {}, 9000);
-      const parsed = parseYahooChart(json, item.id, item.cad);
-      if (parsed.quote && item.delayed) parsed.quote.delayed = true;
-      return { item, parsed };
-    })
-  );
+  // Small batches: Cloudflare Workers cap simultaneous outbound connections,
+  // and Yahoo is the widest fan-out in the app.
+  const results: Array<PromiseSettledResult<{ item: (typeof YAHOO_MAP)[number]; parsed: ReturnType<typeof parseYahooChart> }>> = [];
+  for (let i = 0; i < YAHOO_MAP.length; i += 3) {
+    const chunk = YAHOO_MAP.slice(i, i + 3);
+    results.push(
+      ...(await Promise.allSettled(
+        chunk.map(async (item) => {
+          const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?range=${range}&interval=1d`;
+          const json = await fetchJson(url, {}, 9000);
+          const parsed = parseYahooChart(json, item.id, item.cad);
+          if (parsed.quote && item.delayed) parsed.quote.delayed = true;
+          return { item, parsed };
+        })
+      ))
+    );
+  }
 
   const quotes: MarketQuote[] = [];
   const histories: HistorySeries[] = [];
@@ -245,6 +269,30 @@ export async function fetchTgju(): Promise<{
 }
 
 export async function fetchNews(): Promise<NewsArticle[]> {
+  // Source priority for the news section (lower number = higher importance).
+  // Mirrors the user's ranked list for aluminium + alumina.
+  const sourcePriority = (url: string, src: string): number => {
+    const host = (url || '').toLowerCase();
+    const s = (src || '').toLowerCase();
+    const table: [string, number][] = [
+      ['metal.com', 1], ['smm', 1], ['shanghai metals', 1],
+      ['alcircle', 2],
+      ['aluminium today', 3], ['aluminiumtoday', 3],
+      ['s&p', 4], ['spglobal', 4], ['s&p global', 4],
+      ['mysteel', 5],
+      ['tradingview', 6], ['trading view', 6],
+      ['cnbc', 7],
+      ['fastmarkets', 8], ['fast markets', 8],
+      ['mining weekly', 9], ['miningweekly', 9],
+      ['investing.com', 10], ['investing', 10],
+      ['trading economics', 11], ['tradingeconomics', 11],
+    ];
+    for (const [needle, p] of table) {
+      if (host.includes(needle) || s.includes(needle)) return p;
+    }
+    return 100;
+  };
+
   const feeds = [
     {
       url: 'https://news.google.com/rss/search?q=aluminium+OR+%22LME+aluminium%22+OR+alumina+OR+bauxite&hl=en-US&gl=US&ceid=US:en',
@@ -255,12 +303,26 @@ export async function fetchNews(): Promise<NewsArticle[]> {
       src: 'Google News',
     },
     {
+      url: 'https://news.google.com/rss/search?q=bauxite+Guinea+OR+%22alumina+price%22+OR+%22aluminium+smelter%22&hl=en-US&gl=US&ceid=US:en',
+      src: 'Google News · Bauxite',
+    },
+    {
       url: 'https://news.google.com/rss/search?q=%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%85+OR+%D8%A8%D9%88%D8%B1%D8%B3+%DA%A9%D8%A7%D9%84%D8%A7+OR+%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%D8%A7&hl=fa&gl=IR&ceid=IR:fa',
       src: 'خبر فارسی',
     },
+    {
+      url: 'https://news.google.com/rss/search?q=%D9%82%DB%8C%D9%85%D8%AA+%D8%B4%D9%85%D8%B4+%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%85+%D8%A8%D9%88%D8%B1%D8%B3+%DA%A9%D8%A7%D9%84%D8%A7&hl=fa&gl=IR&ceid=IR:fa',
+      src: 'خبر فارسی · شمش',
+    },
+    {
+      url: 'https://news.google.com/rss/search?q=%E9%93%9D+OR+%E6%B0%A7%E5%8C%96%E9%93%9D&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',
+      src: 'Google News · 中文',
+    },
   ];
 
-  const results = await Promise.allSettled(feeds.map((f) => fetchText(f.url, {}, 10000).then((xml) => parseRssFeed(xml, f.src))));
+  // Short timeout: on networks where Google News RSS is blocked, waiting the full
+  // timeout would starve every adapter behind it.
+  const results = await Promise.allSettled(feeds.map((f) => fetchText(f.url, {}, 3000).then((xml) => parseRssFeed(xml, f.src))));
   const seen = new Set<string>();
   const all: NewsArticle[] = [];
   for (const r of results) {
@@ -269,10 +331,53 @@ export async function fetchNews(): Promise<NewsArticle[]> {
       const key = item.title.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-      all.push(item);
+      all.push({ ...item, priority: sourcePriority(item.url, item.src) });
     }
   }
-  all.sort((a, b) => b.t - a.t);
+
+  // RSS is blocked from some hosting networks (Cloudflare Workers), so fall back
+  // to the keyless GDELT JSON doc API before giving up.
+  if (!all.length) {
+    // One request only: GDELT throttles a client to roughly one query per 5 seconds.
+    const url =
+      'https://api.gdeltproject.org/api/v2/doc/doc?query=(aluminium%20OR%20alumina%20OR%20bauxite)%20sourcelang:english&mode=artlist&maxrecords=75&format=json&sort=datedesc';
+    try {
+      const json = await fetchJson(url, {}, 5000);
+      for (const item of parseGdeltArticles(json)) {
+        const key = item.title.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        all.push({ ...item, priority: sourcePriority(item.url, item.src) });
+      }
+    } catch {
+      /* GDELT unavailable: fall through to the Yahoo Finance search feed */
+    }
+  }
+
+  if (!all.length) {
+    // Yahoo is reachable from hosting networks that block RSS; its search index
+    // carries aluminium market coverage.
+    const results = await Promise.allSettled(
+      ['aluminum', 'AA'].map((q) =>
+        fetchJson(
+          `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(q)}&newsCount=30&quotesCount=0`,
+          {},
+          9000
+        ).then((json) => parseYahooNews(json))
+      )
+    );
+    for (const r of results) {
+      if (r.status !== 'fulfilled') continue;
+      for (const item of r.value) {
+        const key = item.title.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        all.push({ ...item, priority: sourcePriority(item.url, item.src) });
+      }
+    }
+  }
+
+  all.sort((a, b) => (a.priority ?? 100) - (b.priority ?? 100) || b.t - a.t);
   return all.slice(0, 120);
 }
 
@@ -469,9 +574,13 @@ export async function fetchMetalCharts(withHistory: boolean): Promise<{
     Accept: 'application/json',
   };
 
+  // `symbols=ALI` keeps the payload to the one contract we price; `range=1M` stays inside
+  // the free plan's 30-day history limit so a free key is not charged with a 403.
   const [pricesRes, histRes] = await Promise.allSettled([
-    fetchJson('https://api.metalcharts.org/v1/prices', headers, 10000),
-    withHistory ? fetchJson('https://api.metalcharts.org/v1/history/ALI', headers, 10000) : Promise.resolve(null),
+    fetchJson('https://api.metalcharts.org/v1/prices?symbols=ALI', headers, 10000),
+    withHistory
+      ? fetchJson('https://api.metalcharts.org/v1/history/ALI?range=1M&interval=1d', headers, 10000)
+      : Promise.resolve(null),
   ]);
 
   if (pricesRes.status === 'rejected') {
@@ -499,4 +608,227 @@ export async function fetchMetalCharts(withHistory: boolean): Promise<{
     histories,
     msg: parsed.summary,
   };
+}
+
+/**
+ * Official Shanghai Futures Exchange daily futures data (keyless).
+ * Walks back up to 8 calendar days to skip weekends and Chinese holidays.
+ */
+export async function fetchShfeOfficial(): Promise<{
+  quotes: MarketQuote[];
+  curve: CurvePoint[] | null;
+  tradeDate: string;
+  contractCount: number;
+}> {
+  for (let back = 0; back < 8; back++) {
+    const beijing = new Date(Date.now() - back * 86400e3 + 8 * 3600e3);
+    const stamp = beijing.toISOString().slice(0, 10).replace(/-/g, '');
+    const tradeDate = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6)}`;
+    const url = `https://www.shfe.com.cn/data/tradedata/future/dailydata/kx${stamp}.dat`;
+
+    let json: unknown;
+    try {
+      json = await fetchJson(url, { Accept: 'application/json' }, 12000);
+    } catch {
+      continue;
+    }
+
+    const parsed = parseShfeDaily(json);
+    if (!parsed.al.length && !parsed.ao.length) continue;
+
+    const quotes: MarketQuote[] = [];
+    const mainOf = (rows: typeof parsed.al) =>
+      [...rows].sort((a, b) => b.openInterest - a.openInterest)[0];
+
+    const alMain = mainOf(parsed.al);
+    if (alMain) {
+      quotes.push({
+        id: 'SHFE_AL',
+        v: alMain.settlement,
+        ts: tradeDate,
+        src: 'SHFE',
+        cad: 'd',
+        note: `SHFE official settlement ${alMain.month} · OI ${alMain.openInterest.toLocaleString('en-US')} · Vol ${alMain.volume.toLocaleString('en-US')}`,
+      });
+    }
+    const aoMain = mainOf(parsed.ao);
+    if (aoMain) {
+      quotes.push({
+        id: 'SHFE_AO',
+        v: aoMain.settlement,
+        ts: tradeDate,
+        src: 'SHFE',
+        cad: 'd',
+        note: `SHFE official settlement ${aoMain.month} · OI ${aoMain.openInterest.toLocaleString('en-US')} · Vol ${aoMain.volume.toLocaleString('en-US')}`,
+      });
+    }
+
+    const curve: CurvePoint[] | null = parsed.al.length
+      ? parsed.al
+          .slice()
+          .sort((a, b) => a.month.localeCompare(b.month))
+          .map((c) => ({
+            tenor: c.month,
+            ticker: `AL${c.month.slice(2, 4)}${c.month.slice(5)} SHFE`,
+            v: c.settlement,
+            date: tradeDate,
+          }))
+      : null;
+
+    return { quotes, curve, tradeDate, contractCount: parsed.al.length };
+  }
+
+  throw new Error('دادهٔ روزانه رسمی SHFE در دسترس نیست (تعطیلی یا تغییر مسیر فایل)');
+}
+
+const CNBC_MAP: Array<{ id: string; symbol: string }> = [
+  { id: 'COMEX_AL', symbol: '@AL.1' },
+  { id: 'EQ_AA', symbol: 'AA' },
+  { id: 'EQ_CENX', symbol: 'CENX' },
+];
+
+/**
+ * CNBC keyless quote service: CME aluminium futures plus US producer equities.
+ */
+export async function fetchCnbc(): Promise<{
+  quotes: MarketQuote[];
+}> {
+  const symbols = CNBC_MAP.map((m) => m.symbol).join('|');
+  const url =
+    'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=' +
+    encodeURIComponent(symbols) +
+    '&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1';
+  const json = await fetchJson(url, { Accept: 'application/json', Referer: 'https://www.cnbc.com/' }, 12000);
+  const symbolToId = Object.fromEntries(CNBC_MAP.map((m) => [m.symbol, m.id]));
+  const quotes = parseCnbcQuotes(json, symbolToId);
+  if (!quotes.length) throw new Error('پاسخ معتبری از CNBC دریافت نشد');
+  return { quotes };
+}
+
+/**
+ * NY Fed EFFR (keyless, official) — fallback for US_IR when FRED does not answer.
+ * Same series as FRED DFF: the effective federal funds rate, one value per business day.
+ */
+async function fetchEffrNyFed(): Promise<Array<[string, number]>> {
+  const start = new Date(Date.now() - 420 * 864e5).toISOString().slice(0, 10);
+  const end = new Date().toISOString().slice(0, 10);
+  const json = await fetchJson(
+    `https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=${start}&endDate=${end}&sort=post`,
+    { Accept: 'application/json' },
+    12000
+  );
+  const rows = (json as { refRates?: Array<{ effectiveDate?: string; percentRate?: number }> }).refRates ?? [];
+  return rows
+    .map((r): [string, number] => [String(r.effectiveDate ?? '').slice(0, 10), Number(r.percentRate)])
+    .filter(([d, v]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(v) && v > 0)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .slice(-400);
+}
+
+const FRED_SERIES: Array<{ id: string; seriesId: string; note: string }> = [
+  { id: 'US_IR', seriesId: 'DFF', note: 'FRED · Effective Federal Funds Rate (daily)' },
+  { id: 'USDCNY', seriesId: 'DEXCHUS', note: 'FRED · CNY per USD (Fed H.10)' },
+  { id: 'EURUSD', seriesId: 'DEXUSEU', note: 'FRED · USD per EUR (Fed H.10)' },
+];
+
+/**
+ * FRED (St. Louis Fed) keyless CSV series — long official daily FX history.
+ */
+export async function fetchFred(withHistory: boolean): Promise<{
+  quotes: MarketQuote[];
+  histories: HistorySeries[];
+}> {
+  const errors: string[] = [];
+  const reason = (err: unknown) => (err instanceof Error ? err.message : String(err));
+  const results = await Promise.allSettled(
+    FRED_SERIES.map(async (s) => {
+      let points: Array<[string, number]> = [];
+      let src = 'FRED';
+      try {
+        const csv = await fetchText(
+          `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${s.seriesId}`,
+          { Accept: 'text/csv' },
+          15000,
+          BOT_UA
+        );
+        points = parseFredCsv(csv, 400);
+      } catch (err) {
+        if (s.id !== 'US_IR') throw err;
+        errors.push(`FRED ${s.seriesId}: ${reason(err)}`);
+      }
+      if (!points.length && s.id === 'US_IR') {
+        try {
+          points = await fetchEffrNyFed();
+          if (points.length) src = 'NYFED';
+          else errors.push('NY Fed: پاسخ خالی');
+        } catch (err) {
+          errors.push(`NY Fed: ${reason(err)}`);
+        }
+      }
+      return { series: s, points, src };
+    })
+  );
+
+  const quotes: MarketQuote[] = [];
+  const histories: HistorySeries[] = [];
+  for (const r of results) {
+    if (r.status !== 'fulfilled' || !r.value.points.length) continue;
+    const { series, points, src } = r.value;
+    const [lastDate, lastVal] = points[points.length - 1];
+    const prev = points.length > 1 ? points[points.length - 2][1] : undefined;
+    quotes.push({
+      id: series.id,
+      v: lastVal,
+      ts: lastDate,
+      src,
+      cad: 'd',
+      prev,
+      note: src === 'NYFED' ? 'NY Fed · Effective Federal Funds Rate (daily)' : series.note,
+    });
+    // The CSV already carries the full history, so publish it even without a
+    // history refresh: the 7/30 day views need it on the first paint.
+    if (withHistory || series.id === 'US_IR') histories.push({ id: series.id, src, points });
+  }
+
+  if (!quotes.length) {
+    throw new Error(`سری‌های FRED در دسترس نیستند${errors.length ? ` (${errors.join(' | ').slice(0, 240)})` : ''}`);
+  }
+  return { quotes, histories };
+}
+
+/**
+ * open.er-api.com free FX rates (no key, daily refresh).
+ */
+export async function fetchErApi(): Promise<{ quotes: MarketQuote[] }> {
+  const json = await fetchJson<{
+    result?: string;
+    time_last_update_unix?: number;
+    base_code?: string;
+    rates?: Record<string, number>;
+  }>('https://open.er-api.com/v6/latest/USD', {}, 12000);
+
+  const rates = json?.rates;
+  if (!rates) throw new Error('نرخ‌های ارز از open.er-api.com دریافت نشد');
+
+  const ts =
+    typeof json.time_last_update_unix === 'number' && json.time_last_update_unix > 0
+      ? json.time_last_update_unix * 1000
+      : Date.now();
+
+  const quotes: MarketQuote[] = [];
+  if (rates.CNY) {
+    quotes.push({ id: 'USDCNY', v: rates.CNY, ts, src: 'ERAPI', cad: 'd', note: 'open.er-api.com · USD/CNY' });
+  }
+  if (rates.EUR) {
+    quotes.push({
+      id: 'EURUSD',
+      v: +(1 / rates.EUR).toFixed(5),
+      ts,
+      src: 'ERAPI',
+      cad: 'd',
+      note: 'open.er-api.com · EUR/USD',
+    });
+  }
+  if (!quotes.length) throw new Error('نرخ یوان یا یورو در پاسخ open.er-api.com نبود');
+  return { quotes };
 }

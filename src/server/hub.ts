@@ -10,9 +10,13 @@ import type {
   NewsArticle,
 } from './types.ts';
 import {
+  fetchCnbc,
+  fetchErApi,
   fetchFrankfurter,
+  fetchFred,
   fetchMetalCharts,
   fetchNews,
+  fetchShfeOfficial,
   fetchSinaHistories,
   fetchSinaRealtime,
   fetchTgju,
@@ -30,6 +34,16 @@ function hasTwelveDataKey(): boolean {
 function hasMetalChartsKey(): boolean {
   const k = (process.env.METALCHARTS_API_KEY || '').trim();
   return Boolean(k && k !== 'MY_METALCHARTS_API_KEY');
+}
+
+/**
+ * MetalCharts' free plan allows 200 requests a month (10 a minute), so the poll
+ * cadence is quota-aware and configurable: METALCHARTS_POLL_MINUTES.
+ */
+function metalChartsPollMs(): number {
+  const raw = Number(process.env.METALCHARTS_POLL_MINUTES);
+  const minutes = Number.isFinite(raw) && raw >= 1 ? raw : 240;
+  return minutes * 60_000;
 }
 
 export class LiveMarketHub {
@@ -73,6 +87,42 @@ export class LiveMarketHub {
       count: 0,
       instruments: ['DXY', 'BRENT', 'UST10', 'EUA', 'COMEX_AL', 'EQ_AA', 'EQ_CENX', 'EQ_NHY', 'EQ_RUSAL', 'EQ_CHALCO', 'EQ_HONGQ', 'EQ_S32'],
       sourceUrl: 'https://query1.finance.yahoo.com',
+    },
+    shfe: {
+      id: 'shfe',
+      name: 'SHFE Official Daily (Settlement & Open Interest)',
+      state: 'warn',
+      msg: 'در انتظار همگام‌سازی اولیه',
+      count: 0,
+      instruments: ['SHFE_AL', 'SHFE_AO'],
+      sourceUrl: 'https://www.shfe.com.cn/data/tradedata/future/dailydata/',
+    },
+    cnbc: {
+      id: 'cnbc',
+      name: 'CNBC (CME Aluminium & US Producers)',
+      state: 'warn',
+      msg: 'در انتظار همگام‌سازی اولیه',
+      count: 0,
+      instruments: ['COMEX_AL', 'EQ_AA', 'EQ_CENX'],
+      sourceUrl: 'https://quote.cnbc.com',
+    },
+    fred: {
+      id: 'fred',
+      name: 'FRED / St. Louis Fed (FX History)',
+      state: 'warn',
+      msg: 'در انتظار همگام‌سازی اولیه',
+      count: 0,
+      instruments: ['US_IR', 'USDCNY', 'EURUSD'],
+      sourceUrl: 'https://fred.stlouisfed.org/graph/fredgraph.csv',
+    },
+    erapi: {
+      id: 'erapi',
+      name: 'open.er-api.com (Keyless FX)',
+      state: 'warn',
+      msg: 'در انتظار همگام‌سازی اولیه',
+      count: 0,
+      instruments: ['USDCNY', 'EURUSD'],
+      sourceUrl: 'https://open.er-api.com/v6/latest/USD',
     },
     treasury: {
       id: 'treasury',
@@ -153,7 +203,8 @@ export class LiveMarketHub {
     });
 
     this.timers.push(setInterval(() => { void this.runAdapter('sina', false); }, 25_000));
-    this.timers.push(setInterval(() => { void this.runAdapter('metalcharts', false); }, 30_000));
+    this.timers.push(setInterval(() => { void this.runAdapter('cnbc', false); }, 30_000));
+    this.timers.push(setInterval(() => { void this.runAdapter('metalcharts', false); }, metalChartsPollMs()));
     this.timers.push(setInterval(() => { void this.runAdapter('yahoo', false); }, 60_000));
     this.timers.push(setInterval(() => { void this.runAdapter('tgju', false); }, 3 * 60_000));
     this.timers.push(setInterval(() => { void this.runAdapter('news', false); }, 5 * 60_000));
@@ -161,6 +212,9 @@ export class LiveMarketHub {
     this.timers.push(setInterval(() => { void this.runAdapter('westmetall', false); }, 15 * 60_000));
     this.timers.push(setInterval(() => { void this.runAdapter('frankfurter', false); }, 15 * 60_000));
     this.timers.push(setInterval(() => { void this.runAdapter('treasury', false); }, 15 * 60_000));
+    this.timers.push(setInterval(() => { void this.runAdapter('shfe', false); }, 10 * 60_000));
+    this.timers.push(setInterval(() => { void this.runAdapter('erapi', false); }, 30 * 60_000));
+    this.timers.push(setInterval(() => { void this.runAdapter('fred', true); }, 6 * 3600_000));
     this.timers.push(setInterval(() => { void this.runAdapter('sina', true); }, 6 * 3600_000));
   }
 
@@ -181,9 +235,13 @@ export class LiveMarketHub {
   async refreshAll(withHistory = true): Promise<void> {
     await Promise.allSettled([
       this.runAdapter('sina', withHistory),
+      this.runAdapter('shfe', withHistory),
+      this.runAdapter('cnbc', withHistory),
       this.runAdapter('metalcharts', withHistory),
       this.runAdapter('westmetall', withHistory),
       this.runAdapter('frankfurter', withHistory),
+      this.runAdapter('erapi', withHistory),
+      this.runAdapter('fred', withHistory),
       this.runAdapter('treasury', withHistory),
       this.runAdapter('yahoo', withHistory),
       this.runAdapter('twelvedata', withHistory),
@@ -212,6 +270,43 @@ export class LiveMarketHub {
           const hs = await fetchSinaHistories();
           updatedHistories.push(...hs);
         }
+      } else if (id === 'shfe') {
+        const sh = await fetchShfeOfficial();
+        const hasFreshRealtime = (q: MarketQuote) =>
+          [...this.quotes.values()].some(
+            (x) => x.id === q.id && x.cad === 'rt' && Date.now() - Number(x.ts) < 3 * 3600_000
+          );
+        const newQuotes = sh.quotes.filter((q) => !hasFreshRealtime(q));
+        updatedQuotes.push(...newQuotes);
+        if (sh.curve?.length && !this.shfeCurve) {
+          this.shfeCurve = {
+            name: 'SHFE Aluminium Forward Curve (Official Settlement)',
+            ts: sh.tradeDate,
+            points: sh.curve,
+          };
+          this.broadcast({ type: 'shfe_curve', curve: this.shfeCurve });
+        }
+        st.state = 'ok';
+        st.lastOk = Date.now();
+        st.count += sh.quotes.length;
+        st.detail = `${sh.tradeDate} · ${sh.contractCount} قرارداد آلومینیوم`;
+        st.msg = newQuotes.length
+          ? `تسویهٔ رسمی ${sh.tradeDate} · ${newQuotes.length} نماد ثبت شد`
+          : `تسویهٔ رسمی ${sh.tradeDate} ثبت شد (قیمت لحظه‌ای Sina فعال است)`;
+        for (const q of newQuotes) this.quotes.set(`${q.id}::${q.src}`, q);
+        if (newQuotes.length) this.broadcast({ type: 'batch', quotes: newQuotes });
+        this.broadcastStatus();
+        return st;
+      } else if (id === 'cnbc') {
+        const cb = await fetchCnbc();
+        updatedQuotes.push(...cb.quotes);
+      } else if (id === 'fred') {
+        const fd = await fetchFred(withHistory);
+        updatedQuotes.push(...fd.quotes);
+        updatedHistories.push(...fd.histories);
+      } else if (id === 'erapi') {
+        const er = await fetchErApi();
+        updatedQuotes.push(...er.quotes);
       } else if (id === 'westmetall') {
         const wm = await fetchWestmetall();
         updatedQuotes.push(...wm.quotes);
