@@ -318,6 +318,18 @@ export async function fetchNews(): Promise<NewsArticle[]> {
       url: 'https://news.google.com/rss/search?q=%E9%93%9D+OR+%E6%B0%A7%E5%8C%96%E9%93%9D&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',
       src: 'Google News · 中文',
     },
+    {
+      url: 'https://news.google.com/rss/search?q=aluminium+(site:metal.com+OR+site:alcircle.com+OR+site:aluminiumtoday.com+OR+site:spglobal.com+OR+site:mysteel.net+OR+site:tradingview.com+OR+site:cnbc.com+OR+site:fastmarkets.com+OR+site:miningweekly.com)&hl=en-US&gl=US&ceid=US:en',
+      src: 'Google News · Aluminium sources',
+    },
+    {
+      url: 'https://news.google.com/rss/search?q=alumina+(site:metal.com+OR+site:aluminiumtoday.com+OR+site:alcircle.com+OR+site:mysteel.net+OR+site:spglobal.com+OR+site:miningweekly.com)&hl=en-US&gl=US&ceid=US:en',
+      src: 'Google News · Alumina sources',
+    },
+    {
+      url: 'https://news.google.com/rss/search?q=aluminium+OR+alumina+site:investing.com+OR+site:tradingeconomics.com&hl=en-US&gl=US&ceid=US:en',
+      src: 'Google News · Investing/TE',
+    },
   ];
 
   // Short timeout: on networks where Google News RSS is blocked, waiting the full

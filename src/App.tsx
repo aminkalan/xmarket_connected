@@ -1,4 +1,5 @@
 import { resolveWsUrl, triggerServerRefresh } from './client/liveBridge.ts';
+import AiPanel from './client/ai/AiPanel.tsx';
 
 declare global {
   interface Window {
@@ -16,5 +17,5 @@ export default function App() {
       triggerServerRefresh,
     };
   }
-  return null;
+  return <AiPanel />;
 }

@@ -34,6 +34,10 @@ export default defineConfig(() => {
       },
     },
     server: {
+      // Extra hostnames allowed to reach the dev server (comma-separated).
+      allowedHosts: process.env.ALLOWED_HOSTS
+        ? process.env.ALLOWED_HOSTS.split(',').map((h) => h.trim())
+        : undefined,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

@@ -595,16 +595,17 @@ export default {
     if (url.pathname === '/api/ai/analyze' && request.method === 'POST') {
       const cfg = readAiConfig(env as unknown as Record<string, string | undefined>);
       if (!cfg) {
-        return json({ ok: false, error: 'کلید COARENA_API_KEY تنظیم نشده است' }, 503);
+        return json({ ok: false, error: 'کلید COARENA_API_KEY یا JARVISAI_API_KEY تنظیم نشده است' }, 503);
       }
 
       const body = (await request.json().catch(() => ({}))) as {
         mode?: string;
         question?: string;
+        text?: string;
         nodeId?: string;
         history?: Array<{ role?: string; content?: string }>;
       };
-      const allowed: AiMode[] = ['analyze', 'advise', 'research', 'graph-explain', 'graph-expand'];
+      const allowed: AiMode[] = ['analyze', 'advise', 'research', 'graph-explain', 'graph-expand', 'translate', 'brief'];
       const mode = String(body.mode || 'analyze') as AiMode;
       if (!allowed.includes(mode)) {
         return json({ ok: false, error: 'حالت درخواست نامعتبر است' }, 400);
@@ -637,6 +638,7 @@ export default {
       const aiReq: AiRequest = {
         mode,
         question: typeof body.question === 'string' ? body.question.slice(0, 2000) : undefined,
+        text: typeof body.text === 'string' ? body.text.slice(0, 6000) : undefined,
         nodeId: typeof body.nodeId === 'string' ? body.nodeId.slice(0, 40) : undefined,
         history,
       };
@@ -695,6 +697,13 @@ export default {
       } finally {
         clearTimeout(timer);
       }
+    }
+
+    if (url.pathname === '/ws') {
+      // The WebSocket live feed lives on the Express server (server.ts), not on
+      // this stateless Worker. Returning JSON (not the SPA) keeps the browser
+      // WebSocket handshake from receiving an HTML 200 response.
+      return json({ ok: false, error: 'WebSocket gateway is not available on this host' }, 426);
     }
 
     return env.ASSETS.fetch(request);

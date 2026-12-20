@@ -248,7 +248,7 @@ html[data-panel-full="true"] body{overflow:hidden}
 <section id="live" class="pane" hidden>
 <div class="lv-grid">
 <article class="panel t-panel" id="weiPanel"><div class="t-head"><b>WEI ⟩ مانیتور بازار</b><div class="t-tools"><span id="grpChips"></span><input id="weiQ" type="search" placeholder="فیلتر نماد / تیکر…" aria-label="فیلتر مانیتور"><button id="weiCsv" title="خروجی CSV از تابلوی فعلی">CSV</button><button type="button" class="panel-full-btn" data-panelfull="weiPanel" title="تمام‌صفحه کردن مانیتور بازار" aria-label="تمام‌صفحه کردن مانیتور بازار" aria-pressed="false">⛶</button></div></div><div class="t-scroll" id="weiWrap"><table class="t-table" id="weiTable"></table></div><div class="t-note" id="weiNote"></div></article>
-<article class="panel t-panel" id="gpPanel"><div class="t-head"><b id="gpTitle">GP ⟩</b><div class="t-tools"><select id="gpSel" aria-label="نماد نمودار"></select><span id="gpRanges" class="t-ranges"></span><label><input type="checkbox" id="gpMA20">MA20</label><label><input type="checkbox" id="gpMA50">MA50</label><select id="gpCmp" aria-label="سری مقایسه"></select><button type="button" class="panel-full-btn" data-panelfull="gpPanel" title="تمام‌صفحه کردن نمودار قیمت" aria-label="تمام‌صفحه کردن نمودار قیمت" aria-pressed="false">⛶</button></div></div><div id="gpChart" class="t-chart"></div><div id="gpStats" class="t-kv"></div><div class="t-foot"><button id="gpDetail">منشأ، کیفیت و ورود دستی</button><button id="gpMap">نمایش در شبکهٔ روابط</button><button id="gpAlert">＋ هشدار روی این نماد</button><button id="gpLab">انتقال تاریخچه به همبستگی</button></div></article>
+<article class="panel t-panel" id="gpPanel"><div class="t-head"><b id="gpTitle">GP ⟩</b><div class="t-tools"><select id="gpSel" aria-label="نماد نمودار"></select><span id="gpRanges" class="t-ranges"></span><label><input type="checkbox" id="gpMA20">MA20</label><label><input type="checkbox" id="gpMA50">MA50</label><select id="gpCmp" aria-label="سری مقایسه"></select><button type="button" class="panel-full-btn" data-panelfull="gpPanel" title="تمام‌صفحه کردن نمودار قیمت" aria-label="تمام‌صفحه کردن نمودار قیمت" aria-pressed="false">⛶</button></div></div><div id="gpChart" class="t-chart"></div><div id="gpStats" class="t-kv"></div><div class="t-foot"><button id="gpDetail">منشأ، کیفیت و ورود دستی</button><button id="gpMap">نمایش در شبکهٔ روابط</button><button id="gpAlert">＋ هشدار روی این نماد</button></div></article>
 </div>
 <div class="lv-grid3">
 <article class="panel t-panel"><div class="t-head"><b>SIG ⟩ سیگنال زندهٔ رجیستر</b><span id="sigCount" class="t-badge"></span></div><div class="t-scroll short" id="sigList"></div></article>
@@ -278,7 +278,7 @@ html[data-panel-full="true"] body{overflow:hidden}
 </section>
 <section id="news" class="pane" hidden>
 <div class="lv-grid">
-<article class="panel t-panel"><div class="t-head"><b>N ⟩ جریان خبر زنده (RSS)</b><div class="t-tools"><span id="newsChips"></span><input id="newsQ" type="search" placeholder="جست‌وجو در خبرها"><button id="newsSyncBtn" title="دریافت فوری آخرین خبرها">به‌روزرسانی</button></div></div><div id="newsList" class="t-scroll"></div></article>
+<article class="panel t-panel"><div class="t-head"><b>N ⟩ جریان خبر زنده (RSS)</b><div class="t-tools"><span id="newsChips"></span><input id="newsQ" type="search" placeholder="جست‌وجو در خبرها"><input id="newsDateFrom" type="date" title="از تاریخ"><input id="newsDateTo" type="date" title="تا تاریخ"><select id="newsSrc"><option value="">همهٔ منابع</option></select><button id="newsSyncBtn" title="دریافت فوری آخرین خبرها">به‌روزرسانی</button></div></div><div id="newsList" class="t-scroll"></div></article>
 <article class="panel t-panel"><div class="t-head"><b>SRC ⟩ منابع مرجع و ارجاعات گزارش</b></div><div class="t-body"><div id="srcLinks"></div><h3 class="space">کلیدواژه‌های برجسته</h3><div class="formrow"><input id="kwInput" style="flex:1" placeholder="با ویرگول جدا کنید: backwardation, CBAM, Hormuz, تحریم"><button id="kwSave">ذخیره</button></div></div></article>
 </div>
 </section>
@@ -936,7 +936,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   const COMMANDS = {
     WEI:'live', MON:'live', TOP:'live', GP:'live', CURVE:'curve', FWD:'curve', CRV:'curve', ARB:'curve', SPRD:'curve',
     MRG:'margin', MARGIN:'margin', BE:'margin', ALRT:'alerts', ALERT:'alerts', EVTS:'alerts', CAL:'alerts', N:'news', NEWS:'news', TOP_NEWS:'news',
-    CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', GRAPH:'livegraph', LG:'livegraph', NETLIVE:'livegraph', MAP:'map', NET:'map', REG:'register', SIG:'live', DESK:'desk', AUD:'audit', EV:'evidence', LAB:'lab', MOD:'models', HELP:'help', H:'help', FULL:'full', FS:'full', ZEN:'focus', FOCUS:'focus'
+    CONN:'conn', DATA:'conn', DQ:'conn', SRC:'conn', GRAPH:'livegraph', LG:'livegraph', NETLIVE:'livegraph', MAP:'map', NET:'map', REG:'register', SIG:'live', DESK:'desk', AUD:'audit', EV:'evidence', LAB:'lab', HELP:'help', H:'help', FULL:'full', FS:'full', ZEN:'focus', FOCUS:'focus'
   };
   function parseCommand(raw) {
     const s = String(raw || '').trim().replace(/<GO>$/i, '').trim(); if (!s) return null;
@@ -1000,7 +1000,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const H = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const LS = {get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota */ } }};
   const DEFAULT_WS_URL = (typeof location !== 'undefined' && location.host) ? `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws` : 'ws://127.0.0.1:3000/ws';
-  const DEF = {gwUrl:DEFAULT_WS_URL, gwToken:'', gwAuto:true, ecb:true, sim:false, digits:'en', skin:'terminal', focus:false, sound:true, notify:false, regAlerts:true,
+  const DEF = {gwUrl:DEFAULT_WS_URL, gwToken:'', gwAuto:(typeof location !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')), ecb:true, sim:false, digits:'en', skin:'terminal', focus:false, sound:true, notify:false, regAlerts:true,
     group:'ALL', gp:'LME_3M', gpRange:'6M', gpMA20:true, gpMA50:false, gpCmp:'', arb:{vat:13, duty:0, prem:0, misc:0}, mg:null, mgLinks:{bench:'LME_CASH', fob:'F4', pa:'F4'},
     custom:[], bbgMap:{}, keywords:'backwardation, squeeze, CBAM, Hormuz, sanction, Guinea, alumina, تحریم, آلومینا'};
   const CFG = Object.assign({}, DEF, LS.get('alx.cfg.v2', {}));
@@ -1248,7 +1248,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ws.onopen = () => { GW.tries = 0; setConn('GW', 'ok', 'متصل: ' + CFG.gwUrl); ws.send(JSON.stringify({type:'hello', client:'alx-terminal', version:2, want:A.CATALOG.map(x => x.id)})); };
     ws.onmessage = ev => { GW.msgs++; GW.lastMsg = Date.now(); let m; try { m = JSON.parse(ev.data); } catch (e) { S.note('err', 'پیام غیرJSON از Gateway'); return; } try { gwHandle(m); } catch (e) { S.note('err', 'پردازش پیام Gateway: ' + e.message); } };
     ws.onerror = () => setConn('GW', 'err', 'خطای اتصال؛ Gateway روی ' + CFG.gwUrl + ' در دسترس نیست');
-    ws.onclose = () => { setConn('GW', GW.manualClose ? 'off' : 'err', GW.manualClose ? 'قطع دستی' : 'قطع؛ تلاش مجدد خودکار'); setConn('BBG', 'off', 'Gateway قطع است'); if (!GW.manualClose && CFG.gwAuto) { GW.tries++; GW.timer = setTimeout(gwConnect, Math.min(60000, 2000 * 2 ** Math.min(GW.tries, 5))); } };
+    ws.onclose = () => { setConn('GW', GW.manualClose ? 'off' : 'err', GW.manualClose ? 'قطع دستی' : 'قطع؛ تلاش مجدد خودکار'); setConn('BBG', 'off', 'Gateway قطع است'); if (!GW.manualClose && CFG.gwAuto && GW.tries < 3) { GW.tries++; GW.timer = setTimeout(gwConnect, Math.min(60000, 2000 * 2 ** Math.min(GW.tries, 5))); } else if (!GW.manualClose && CFG.gwAuto) { CFG.gwAuto = false; saveCfg(); setConn('GW', 'off', 'Gateway در دسترس نیست؛ اتصال خودکار متوقف شد.'); } };
   }
   function gwClose() { GW.manualClose = true; clearTimeout(GW.timer); if (GW.ws) GW.ws.close(); }
   function gwSend(o) { if (GW.ws && GW.ws.readyState === 1) { GW.ws.send(JSON.stringify(o)); return true; } return false; }
@@ -1525,15 +1525,6 @@ document.addEventListener('DOMContentLoaded', function () {
     $('sigCount').textContent = `R${s.filter(x => x.level === 'red').length} Y${s.filter(x => x.level === 'yellow').length} / ${s.length}`;
     $('sigList').innerHTML = `<table class="t-table"><thead><tr><th>شناسه</th><th>شاخص</th><th>مقدار</th><th>قاعده / وضعیت</th><th>داده</th></tr></thead><tbody>${s.map(e => { const m = M[e.rule.inst]; return `<tr data-inst="${e.rule.inst}" class="sym"><td><i class="lvl lvl-${e.level}"></i><b style="display:inline">${H(e.rule.reg)}</b></td><td>${H(m.label)}</td><td class="num">${f(e.v, m.dp)}</td><td><small>${H(e.text)}${e.level !== 'ok' && e.level !== 'na' && e.rule.txt ? ' · ' + H(e.rule.txt) : ''}</small></td><td><span class="st st-${e.st.code}">${e.st.code}</span></td></tr>`; }).join('')}</tbody></table><p class="t-note">چراغ روی دادهٔ «SNAP» یا «STALE» فقط وضعیت آخرین مقدار معلوم است، نه پایش زنده. هشدار خودکار فقط برای دادهٔ تازهٔ اتصال‌ها صادر می‌شود.</p>`;
   }
-  function augmentRegister() {
-    try {
-      const tbl = $('regTable'); if (!tbl || typeof regRows === 'undefined') return; const thr = tbl.querySelector('thead tr'); if (!thr) return;
-      if (!thr.querySelector('.livecol')) thr.insertAdjacentHTML('beforeend', '<th class="livecol">مقدار زنده</th><th class="livecol">وضعیت زنده</th>');
-      const res = Object.fromEntries((window.ALX_SIGNALS || evalSignals()).map(e => [e.rule.reg, e]));
-      [...tbl.querySelectorAll('tbody tr')].forEach((tr, i) => { const x = regRows[i]; if (!x) return; tr.querySelectorAll('.livecell').forEach(c => c.remove()); const e = res[x.id]; tr.insertAdjacentHTML('beforeend', e ? `<td class="livecell num">${f(e.v, M[e.rule.inst].dp)} <small>${H(M[e.rule.inst].unit)}</small></td><td class="livecell"><i class="lvl lvl-${e.level}"></i><span class="st st-${e.st.code}">${e.st.code}</span> <small>${H(e.text)}</small></td>` : '<td class="livecell">—</td><td class="livecell"><small>نگاشت زنده ندارد</small></td>'); });
-    } catch (e) { /* register not rendered yet */ }
-  }
-
   // ---------- Alerts
   const RULESU = LS.get('alx.alerts.v2', []); let ALOG = LS.get('alx.alog.v2', []); const prevForCross = {};
   function unacked() { return ALOG.filter(a => !a.ack).length; }
@@ -1627,19 +1618,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   }
-  function renderArb() {
-    const a = CFG.arb, sh = S.value('SHFE_AL'), fx = S.value('USDCNY'), l3 = S.value('LME_3M'), vat = a.vat / 100, duty = a.duty / 100;
-    const simple = sh / (1 + vat) / fx - l3, parity = (l3 + a.prem) * fx * (1 + duty) * (1 + vat) + a.misc, pnl = sh - parity, pnlUsd = pnl / (1 + vat) / fx;
-    const tss = ['SHFE_AL', 'USDCNY', 'LME_3M'].map(i => S.ts(i)), gap = (Math.max(...tss) - Math.min(...tss)) / DAY;
-    const ao = S.value('AO_EXPWIN'), ratio = S.value('AO_RATIO');
-    const msg = !Number.isFinite(simple) ? 'ورودی کافی نیست. ' : simple < -50 ? 'پنجرهٔ واردات چین عمیقاً بسته است (زیر −۵۰؛ قاعدهٔ SL-35: توقف پیشنهاد صادراتی). ' : simple > 0 ? 'پنجرهٔ واردات باز است؛ کشش فلز به چین و حمایت از پریمیوم آسیا محتمل‌تر است. ' : 'پنجره بسته ولی نزدیک برابری است. ';
-    $('arbBox').innerHTML = `<div class="formrow"><label>VAT واردات ٪<input type="number" step="any" data-arb="vat" value="${a.vat}"></label><label>حقوق ورودی ٪<input type="number" step="any" data-arb="duty" value="${a.duty}"></label><label>پریمیوم CIF/یانگشان USD/t<input type="number" step="any" data-arb="prem" value="${a.prem}"></label><label>بندر، مالی و سایر CNY/t<input type="number" step="any" data-arb="misc" value="${a.misc}"></label></div>
-      <div class="kvline"><span>SHFE (قرارداد اصلی)</span><b>${f(sh, 0)} CNY/t</b></div><div class="kvline"><span>LME سه‌ماهه</span><b>${f(l3, 1)} USD/t</b></div><div class="kvline"><span>USD/CNY</span><b>${f(fx, 4)}</b></div>
-      <div class="kvline"><span>پنجرهٔ سادهٔ SL-35: SHFE/(1+VAT)/FX − LME</span><b class="${cls(simple)}">${fs(simple, 1)} USD/t</b></div>
-      <div class="kvline"><span>برابری واردات کامل (CNY/t)</span><b>${f(parity, 0)}</b></div><div class="kvline"><span>سود/زیان واردات کامل</span><b class="${cls(pnl)}">${fs(pnl, 0)} CNY/t ≈ ${fs(pnlUsd, 1)} USD/t</b></div>
-      <p class="${simple < -50 || gap > 1.5 ? 'hint' : 't-note'}">${msg}${gap > 1.5 ? `<b>هشدار: ورودی‌ها ${f(gap, 1)} روز اختلاف تاریخ دارند.</b> ` : ''}پریمیوم و هزینه‌های پیش‌فرض صفرند تا عدد ساختگی وارد نشود.</p>
-      <h3 class="space">آلومینا</h3><div class="kvline"><span>پنجرهٔ صادرات آلومینای چین TS-31 (FOB WA + کرایه − SMM بدون VAT)</span><b class="${cls(ao)}">${fs(ao, 1)} USD/t</b></div><div class="kvline"><span>نسبت آلومینا به آلومینیوم TS-25</span><b>${f(ratio, 2)}%</b></div>`;
-  }
   // ---------- TS ⟩ 7-day / 1-month series of the requested benchmarks + trend comparison
   const TS_SPECS = [
     {id:'US_IR',     name:'نرخ بهرهٔ آمریکا (فدرال فاندز مؤثر)', src:'FRED'},
@@ -1721,40 +1699,6 @@ document.addEventListener('DOMContentLoaded', function () {
     chart($('stockChart'), {series:[{pts:stk.map(p => [p[0], p[1] / 1000]), color:'#4fc3f7', name:'موجودی LME (هزار تن)', area:true, last:true, dp:1}, {pts:l3, color:'var(--accent)', name:'LME 3M (محور چپ)', axis:'l', w:1.2, dp:1}], h:250, left:true, hlines:[{v:200, color:'var(--dn)', label:'SL-09 <200kt'}], ydp:0, ldp:0});
   }
 
-  // ---------- Live margin (same formula as F4)
-  const MGK = [['bench', 5], ['pr', 6], ['out', 7], ['fob', 8], ['fr', 9], ['ins', 10], ['duty', 11], ['port', 12], ['inland', 13], ['loss', 14], ['cons', 15], ['mwh', 16], ['pw', 17], ['an', 18], ['pa', 19], ['other', 20], ['fin', 21], ['credit', 22], ['target', 23], ['ton', 24]];
-  const MGFALL = {bench:2961, pr:-80, out:100, fob:400, fr:30, ins:3, duty:7, port:5, inland:5, loss:1, cons:2, mwh:14, pw:50, an:0.45, pa:600, other:230, fin:55, credit:0, target:100, ton:1000};
-  function mgDefaults() { const o = {}; MGK.forEach(([k, row]) => { let v = null, lab = k, unit = ''; try { v = cv('F4', 'ورودی', row, 'B'); lab = cv('F4', 'ورودی', row, 'A') || k; unit = cv('F4', 'ورودی', row, 'D') || ''; } catch (e) { /* workbook not embedded */ } if (k === 'loss' && Number.isFinite(v)) v *= 100; o[k] = {v:Number.isFinite(v) ? v : MGFALL[k], lab, unit:k === 'loss' ? '٪' : unit}; }); return o; }
-  const MGD = mgDefaults(); if (!CFG.mg) CFG.mg = Object.fromEntries(Object.entries(MGD).map(([k, o]) => [k, o.v]));
-  function mgLive() {
-    const o = {}, L = CFG.mgLinks, fx = S.value('USDCNY');
-    if (L.bench !== 'F4') o.bench = S.value(L.bench);
-    if (L.fob === 'CNPAR') o.fob = S.value('SMM_AO') / (1 + A.VAT) / fx + 15; else if (L.fob === 'WA') o.fob = S.value('WA_FOB') + S.value('AUS_FRT');
-    if (L.pa === 'TENDER') o.pa = S.value('ANODE_TENDER') / (1 + A.VAT) / fx;
-    return Object.fromEntries(Object.entries(o).filter(([, v]) => Number.isFinite(v)));
-  }
-  function renderMargin() {
-    const L = CFG.mgLinks;
-    if (!$('mgLinks').innerHTML) $('mgLinks').innerHTML = `<label>قیمت مرجع فروش<select data-mgl="bench"><option value="LME_CASH">LME نقدی (زنده)</option><option value="LME_3M">LME سه‌ماهه (زنده)</option><option value="F4">مقدار دستی/نمونه</option></select></label>
-      <label>FOB آلومینا<select data-mgl="fob"><option value="F4">مقدار دستی/نمونه</option><option value="CNPAR">برابری داخلی چین: SMM بدون VAT + ۱۵ دلار</option><option value="WA">FOB غرب استرالیا + کرایه</option></select></label>
-      <label>قیمت آند<select data-mgl="pa"><option value="F4">مقدار دستی/نمونه</option><option value="TENDER">تندر شاندونگ بدون VAT به دلار</option></select></label>`;
-    document.querySelectorAll('[data-mgl]').forEach(s => { s.value = L[s.dataset.mgl]; });
-    const live = mgLive(), p = {}; MGK.forEach(([k]) => { p[k] = k in live ? live[k] : +CFG.mg[k]; });
-    $('mgInputs').innerHTML = MGK.map(([k]) => `<label class="${k in live ? 'live' : ''}">${H(MGD[k].lab)} <small>${H(MGD[k].unit)}</small><input type="number" step="any" data-mg="${k}" value="${Number.isFinite(p[k]) ? +(+p[k]).toFixed(4) : ''}" ${k in live ? 'readonly title="از دادهٔ زنده"' : ''}></label>`).join('');
-    const bad = Object.values(p).some(x => !Number.isFinite(x)) || p.loss < 0 || p.loss >= 100 || p.cons <= 0 || p.ton <= 0;
-    if (bad) { $('mgOut').innerHTML = '<p class="hint">ورودی نامعتبر است؛ افت کمتر از ۱۰۰٪ و مصرف و تناژ مثبت لازم است.</p>'; $('mgWater').innerHTML = ''; $('mgSens').innerHTML = ''; return; }
-    const r = A.marginModel(p), sens = (k, d) => A.marginModel(Object.assign({}, p, {[k]:p[k] + d})).margin - r.margin;
-    const benchSrc = L.bench !== 'F4' ? `${M[L.bench].short} · ${S.status(L.bench).code} · ${tsTxt(S.ts(L.bench))}` : 'دستی';
-    $('mgOut').innerHTML = `<div class="t-kv" style="border:1px solid var(--line)">${[['حاشیهٔ پیش از مالیات (USD/t)', `<span class="${cls(r.margin)}">${fs(r.margin, 1)}</span>`], ['حاشیهٔ کل پرونده (USD)', fs(r.total, 0)], ['نت‌بک کارخانه', f(r.nb, 1)], ['هزینهٔ تمام‌شده با مالی', f(r.cost, 1)], ['شاخص فروش سربه‌سر', f(r.breakeven, 1)], ['فاصله تا سربه‌سر', `<span class="${cls(p.bench - r.breakeven)}">${fs(p.bench - r.breakeven, 1)}</span>`], ['سقف آلومینای تحویلی', f(r.ceil, 1)], ['سقف FOB برای حاشیهٔ هدف', f(r.fobCeil, 1)], ['بهای آلومینا در کارخانه', f(r.land, 1)]].map(([k, v]) => `<div><small>${H(k)}</small><b>${v}</b></div>`).join('')}</div><p class="t-note">مرجع فروش: ${H(benchSrc)}</p>`;
-    const parts = r.parts, W = Math.max(320, $('mgWater').clientWidth || 560), Hh = 230, bw = (W - 20) / (parts.length + 1); let acc = 0; const lv = [];
-    parts.forEach(([, v]) => { acc += v; lv.push(acc); }); const mx = Math.max(...lv, parts[0][1]) * 1.06, mn = Math.min(0, ...lv, r.margin) * 1.1 - 1, Y = v => 16 + (1 - (v - mn) / (mx - mn)) * (Hh - 46);
-    let g = '', run = 0;
-    parts.forEach(([n, v], i) => { const a0 = run, b0 = run + v; run = b0; const x = 6 + i * bw; g += `<rect x="${x.toFixed(1)}" y="${Math.min(Y(a0), Y(b0)).toFixed(1)}" width="${(bw * 0.78).toFixed(1)}" height="${Math.max(1, Math.abs(Y(a0) - Y(b0))).toFixed(1)}" fill="${i === 0 ? 'var(--accent)' : v >= 0 ? 'var(--up)' : 'var(--dn)'}" opacity=".85"/><text x="${(x + bw * 0.39).toFixed(1)}" y="${Hh - 14}" text-anchor="middle" style="font-size:9.5px" class="lab">${H(n)}</text><text x="${(x + bw * 0.39).toFixed(1)}" y="${(Math.min(Y(a0), Y(b0)) - 3).toFixed(1)}" text-anchor="middle" style="font-size:9.5px">${f(v, 0)}</text>`; });
-    const xm = 6 + parts.length * bw; g += `<rect x="${xm.toFixed(1)}" y="${Math.min(Y(0), Y(r.margin)).toFixed(1)}" width="${(bw * 0.78).toFixed(1)}" height="${Math.max(1, Math.abs(Y(0) - Y(r.margin))).toFixed(1)}" fill="${r.margin >= 0 ? 'var(--up)' : 'var(--dn)'}"/><text x="${(xm + bw * 0.39).toFixed(1)}" y="${Hh - 14}" text-anchor="middle" style="font-size:9.5px" class="lab">حاشیه</text><text x="${(xm + bw * 0.39).toFixed(1)}" y="${(Math.min(Y(0), Y(r.margin)) - 3).toFixed(1)}" text-anchor="middle" class="lab">${f(r.margin, 0)}</text><line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--muted)"/>`;
-    $('mgWater').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}">${g}</svg>`;
-    $('mgSens').innerHTML = `<h3 class="space">حساسیت حاشیه (USD/t؛ هر سطر آزمون جدا)</h3><table class="t-table"><thead><tr><th>متغیر</th><th>افزایش</th><th>کاهش</th></tr></thead><tbody>${[['قیمت مرجع ±۱۰۰', 'bench', 100], ['FOB آلومینا ±۵۰', 'fob', 50], ['نرخ برق ±۱۰ $/MWh', 'pw', 10], ['قیمت آند ±۱۰۰', 'pa', 100], ['دیسکانت/پریمیوم خریدار ±۵۰', 'pr', 50]].map(([n, k, d]) => `<tr><td>${H(n)}</td><td class="num ${cls(sens(k, d))}">${fs(sens(k, d), 1)}</td><td class="num ${cls(sens(k, -d))}">${fs(sens(k, -d), 1)}</td></tr>`).join('')}</tbody></table>`;
-  }
-
   // ---------- News
   let NEWS = LS.get('alx.news.v2', []), newsTag = 'ALL';
   const NTAGS = {LME:/\bLME\b|London Metal/i, SHFE:/SHFE|Shanghai|China|چین/i, AO:/alumina|bauxite|آلومینا|بوکسیت/i, IRN:/Iran|ایران|\bIME\b|Tehran/i, SAN:/sanction|OFAC|تحریم|tariff|Section 232|CBAM/i, LOG:/freight|shipping|Hormuz|vessel|کرایه|هرمز/i, MAC:/\bFed\b|dollar|DXY|PMI|inflation|yuan/i};
@@ -1762,8 +1706,18 @@ document.addEventListener('DOMContentLoaded', function () {
   function mergeNews(items) { const seen = new Set(NEWS.map(n => n.url || n.title)); let add = 0; for (const n of items) { const k = n.url || n.title; if (!k || seen.has(k)) continue; seen.add(k); NEWS.push({t:A.toMs(n.t) || Date.now(), title:String(n.title || ''), src:n.src || '', url:/^https?:\/\//.test(n.url || '') ? n.url : '', sum:n.summary || '', priority: typeof n.priority === 'number' ? n.priority : 100}); add++; } NEWS.sort((a, b) => ((a.priority ?? 100) - (b.priority ?? 100)) || (b.t - a.t)); NEWS = NEWS.slice(0, 400); LS.set('alx.news.v2', NEWS); if (add) { if (visiblePane() === 'news') renderNews(); if (visiblePane() === 'livegraph') syncLiveGraph(); } }
   function renderNews() {
     $('newsChips').innerHTML = Object.entries(NTL).map(([k, l]) => `<button class="chip ${newsTag === k ? 'on' : ''}" data-ntag="${k}">${H(l)}</button>`).join('');
-    const q = ($('newsQ').value || '').toLowerCase(), kws = CFG.keywords.split(',').map(s => s.trim()).filter(Boolean), re = kws.length ? new RegExp('(' + kws.map(k => H(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi') : null;
-    const xs = NEWS.filter(n => (newsTag === 'ALL' || NTAGS[newsTag].test(n.title + ' ' + n.sum)) && (!q || (n.title + ' ' + n.src).toLowerCase().includes(q)));
+    const sel = $('newsSrc');
+    if (sel) {
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">همهٔ منابع</option>';
+      [...new Set(NEWS.map(n => n.src).filter(Boolean))].sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; if (s === prev) o.selected = true; sel.appendChild(o); });
+    }
+    const q = ($('newsQ').value || '').toLowerCase();
+    const from = $('newsDateFrom').value ? new Date($('newsDateFrom').value + 'T00:00:00').getTime() : 0;
+    const to = $('newsDateTo').value ? new Date($('newsDateTo').value + 'T23:59:59').getTime() : Infinity;
+    const src = $('newsSrc').value;
+    const kws = CFG.keywords.split(',').map(s => s.trim()).filter(Boolean), re = kws.length ? new RegExp('(' + kws.map(k => H(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi') : null;
+    const xs = NEWS.filter(n => (newsTag === 'ALL' || NTAGS[newsTag].test(n.title + ' ' + n.sum)) && (!q || (n.title + ' ' + n.src).toLowerCase().includes(q)) && (!src || n.src === src) && Number.isFinite(n.t) && n.t >= from && n.t <= to);
     $('newsList').innerHTML = xs.slice(0, 150).map(n => { const tags = Object.keys(NTAGS).filter(k => NTAGS[k].test(n.title + ' ' + n.sum)).map(k => `<span class="tag">${H(NTL[k])}</span>`).join(''); let t = H(n.title); if (re) t = t.replace(re, '<mark>$1</mark>'); return `<div class="news-item"><time>${new Date(n.t).toLocaleString('en-GB', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'})}</time>${n.url ? `<a href="${H(n.url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : `<span>${t}</span>`}<small>${H(n.src)}${tags}</small></div>`; }).join('') || `<div class="t-empty">${NEWS.length ? 'خبری مطابق فیلتر یافت نشد.' : 'در حال دریافت خبرهای زنده از Google News RSS… می‌توانید از دکمهٔ «به‌روزرسانی» استفاده کنید.'}</div>`;
     if (document.activeElement !== $('kwInput')) $('kwInput').value = CFG.keywords;
   }
@@ -1853,20 +1807,6 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderDQLog() { $('dqLog').innerHTML = `<table class="t-table"><tbody>${S.log.map(l => `<tr><td class="num">${new Date(l.t).toLocaleString('en-GB')}</td><td><span class="st st-${l.level === 'err' ? 'STALE' : l.level === 'warn' ? 'MIS' : 'EOD'}">${H(l.level)}</span></td><td class="num">${H(l.id || '')}</td><td>${H(l.msg)}</td></tr>`).join('') || '<tr><td>رویدادی ثبت نشده است.</td></tr>'}</tbody></table>`; }
 
   // ---------- Lab hand-off: daily history into the original correlation lab
-  function toLab() {
-    try {
-      const ids = A.ALL.filter(x => x.node && typeof by !== 'undefined' && by[x.node] && S.series(x.id).length >= 12).map(x => x.id), days = new Set();
-      ids.forEach(id => Object.keys(S.q[id].daily).forEach(d => days.add(d)));
-      const nodes = [...new Set(ids.map(id => M[id].node))];
-      if (nodes.length < 2) { toast2('برای همبستگی دست‌کم دو سری با ۱۲ نقطهٔ روزانه لازم است.'); return; }
-      const rows = [...days].sort().map(d => { const r = {date:d}; nodes.forEach(n => { const id = ids.find(i => M[i].node === n); const o = S.q[id].daily[d]; r[n] = o ? o.v : null; }); return r; });
-      userData = {rows, cols:nodes}; // global from the original lab
-      const c = nodes.map(k => `<option value="${k}">${H(by[k].label)} · ${k}</option>`).join(''); $('colA').innerHTML = c; $('colB').innerHTML = c; $('colA').value = nodes[0]; $('colB').value = nodes[1];
-      $('fileMsg').textContent = `تاریخچهٔ لایهٔ زنده • ${rows.length} تاریخ • ${nodes.length} متغیر (${nodes.join(', ')})`; $('calcResult').textContent = 'دو متغیر و روش را انتخاب و «محاسبهٔ ضریب» را بزنید.';
-      goTab('lab');
-    } catch (e) { toast2('انتقال به آزمایشگاه ممکن نشد: ' + e.message); }
-  }
-
   // ---------- Command line
   function runCmd(raw) {
     const c = A.parseCommand(raw); if (!c) return;
@@ -1878,7 +1818,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function showHelp() {
     $('instDlgT').textContent = 'HELP ⟩ فرمان‌ها و میان‌برها';
-    const rows = [['LMAHDS03 Comdty GP', 'نمودار نماد با تیکر بلومبرگ'], ['LME_3M DES', 'منشأ، کیفیت داده و ورود دستی'], ['WEI / MON', 'مانیتور بازار'], ['CURVE / ARB / SPRD', 'منحنی، آربیتراژ و اسپردها'], ['MRG', 'حاشیهٔ زندهٔ ذوب'], ['ALRT', 'قواعد و دفتر هشدار'], ['ALRT LME_3M < 2750', 'افزودن سریع هشدار (عملگرها: > < XA XB CHG STALE)'], ['N / NEWS', 'جریان خبر'], ['CAL / EVTS', 'تقویم و جلسات'], ['CONN / DQ', 'اتصالات و کیفیت داده'], ['MAP برق  یا  MAP f3', 'رفتن به گره در شبکه'], ['REG · DESK · AUD · EV · LAB · MOD', 'تب‌های تحلیلی نسخهٔ اصلی'], ['FULL / F11 / Shift+F', 'تمام‌صفحه کردن ترمینال'], ['ZEN / FOCUS / Shift+Z', 'حالت تمرکز (مخفی‌سازی هدر و نوار آماری)'], ['SIM ON / SIM OFF', 'شبیه‌سازی برای آزمون رابط'], ['/  یا  Ctrl+K', 'رفتن به خط فرمان'], ['Esc', 'بستن پنجره یا خروج از تمام‌صفحه']];
+    const rows = [['LMAHDS03 Comdty GP', 'نمودار نماد با تیکر بلومبرگ'], ['LME_3M DES', 'منشأ، کیفیت داده و ورود دستی'], ['WEI / MON', 'مانیتور بازار'], ['CURVE / ARB / SPRD', 'منحنی، آربیتراژ و اسپردها'], ['ALRT', 'قواعد و دفتر هشدار'], ['ALRT LME_3M < 2750', 'افزودن سریع هشدار (عملگرها: > < XA XB CHG STALE)'], ['N / NEWS', 'جریان خبر'], ['CAL / EVTS', 'تقویم و جلسات'], ['CONN / DQ', 'اتصالات و کیفیت داده'], ['MAP برق  یا  MAP f3', 'رفتن به گره در شبکه'], ['REG · DESK · AUD · EV · LAB · MOD', 'تب‌های تحلیلی نسخهٔ اصلی'], ['FULL / F11 / Shift+F', 'تمام‌صفحه کردن ترمینال'], ['ZEN / FOCUS / Shift+Z', 'حالت تمرکز (مخفی‌سازی هدر و نوار آماری)'], ['SIM ON / SIM OFF', 'شبیه‌سازی برای آزمون رابط'], ['/  یا  Ctrl+K', 'رفتن به خط فرمان'], ['Esc', 'بستن پنجره یا خروج از تمام‌صفحه']];
     $('instDlgB').innerHTML = `<table class="t-table"><tbody>${rows.map(([a, b]) => `<tr><td class="num"><b>${H(a)}</b></td><td>${H(b)}</td></tr>`).join('')}</tbody></table><p class="t-note">شناسه‌های قابل استفاده: ${A.ALL.map(x => x.id).join(' · ')}</p>`;
     showDlg();
   }
@@ -1912,7 +1852,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   document.addEventListener('change', e => {
     const t = e.target, d = t.dataset || {};
-    if (d.arb) { CFG.arb[d.arb] = +t.value || 0; saveCfg(); renderArb(); }
     if (d.bbg) { const id = d.bbg; M[id].bbg.t = t.value.trim(); M[id].bbg.user = true; CFG.bbgMap[id] = M[id].bbg.t; saveCfg(); }
     if (t.id === 'gwAuto') { CFG.gwAuto = t.checked; saveCfg(); }
     if (t.id === 'ecbOn') { CFG.ecb = t.checked; saveCfg(); ecbStart(); }
@@ -1927,7 +1866,6 @@ document.addEventListener('DOMContentLoaded', function () {
     $('gpDetail').onclick = () => openInst(CFG.gp);
     $('gpMap').onclick = () => { const n = M[CFG.gp].node; if (n && typeof gotoNode === 'function') gotoNode(n); else toast2('این نماد گرهٔ متناظر در شبکه ندارد.'); };
     $('gpAlert').onclick = () => { goTab('alerts'); $('alInst').value = CFG.gp; const v = S.value(CFG.gp); if (Number.isFinite(v)) $('alX').value = +v.toFixed(M[CFG.gp].dp); $('alX').focus(); };
-    $('gpLab').onclick = toLab;
     $('instDlgX').onclick = () => $('instDlg').close();
     const ackAll = () => { ALOG.forEach(a => { a.ack = true; }); LS.set('alx.alog.v2', ALOG); renderAlertMini(); renderAlertLog(); renderLights(); };
     $('ackAll').onclick = ackAll; $('alAck').onclick = ackAll;
@@ -1956,7 +1894,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('cuTest').onclick = () => { const u = $('cuUrl').value.trim(); if (!/^https?:\/\//.test(u)) { $('mnMsg').textContent = 'URL معتبر لازم است.'; return; } cuRun({name:$('cuName').value.trim() || 'test', url:u, map:$('cuMap').value}, true); };
     $('bbgExport').onclick = () => download('instruments.json', JSON.stringify({generated:new Date().toISOString(), instruments:A.CATALOG.map(x => ({id:x.id, label:x.label, unit:x.unit, freq:x.freq, bbg:x.bbg.t || null, field:x.bbg.f || null, verified:!!x.bbg.v})), lme_chain:A.lmeChain(Date.now()).map(x => x.ticker)}, null, 2), 'application/json');
     $('dqClear').onclick = () => { S.log.length = 0; renderDQLog(); };
-    $('newsQ').oninput = renderNews; $('kwSave').onclick = () => { CFG.keywords = $('kwInput').value; saveCfg(); renderNews(); };
+    $('newsQ').oninput = renderNews; $('newsDateFrom').onchange = renderNews; $('newsDateTo').onchange = renderNews; $('newsSrc').onchange = renderNews; $('kwSave').onclick = () => { CFG.keywords = $('kwInput').value; saveCfg(); renderNews(); };
     const cmd = $('cmd'); $('cmdList').innerHTML = [...Object.keys(A.COMMANDS), ...A.ALL.filter(x => x.bbg && x.bbg.t).map(x => x.bbg.t + ' GP'), ...A.ALL.map(x => x.id)].map(x => `<option value="${H(x)}">`).join('');
     cmd.addEventListener('keydown', e => { if (e.key === 'Enter') { runCmd(cmd.value); cmd.select(); } if (e.key === 'Escape') cmd.blur(); });
     document.addEventListener('keydown', e => { const tg = (e.target && e.target.tagName) || ''; if ((e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tg)) || (String(e.key).toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); cmd.focus(); cmd.select(); } });
@@ -2235,17 +2173,14 @@ const ar=JSON.parse($('archiveDoc').textContent),books=ar.books,hist=ar.rec;cons
 let evPage=0,regRows=[],searchData=hist.map(q=>norm(q.ctx+' '+q.v.join(' ')+' '+q.loc.map(l=>l.join(' ')).join(' '))),lastRecord=null;function dialog(html){$('evDetail').innerHTML=html;let d=$('evDialog');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}$('closeDialog').onclick=()=>$('evDialog').close();function closeDialog(){if($('evDialog').open)$('evDialog').close()}
 function record(i){let q=hist[i];if(!q)return;lastRecord=i;let [fid,area,l]=q.loc[0];let locs=q.loc.map(([f,k,l])=>`<div class="locline"><bdi>${esc(f)}</bdi> · ${esc(ar.meta[f].alias)} · ${esc(k)} · <bdi>${esc(l)}</bdi><small dir="ltr">${esc(ar.meta[f].name)}</small></div>`).join('');let info=q.t==='شیت'?`<div class="scroll"><table><thead><tr><th>سلول</th><th>مقدار / کش فایل</th><th>فرمول اصلی یا نوع</th></tr></thead><tbody>${rc(fid,area,l.slice(1)).map(([col,c])=>`<tr><th><bdi>${col+l.slice(1)}</bdi></th><td>${c.v===null?'خالی / بدون نتیجهٔ عددی ذخیره‌شده':esc(c.v)}${c.url&&/^https?:\/\//.test(c.url)?`<br><a target="_blank" rel="noopener noreferrer" href="${esc(c.url)}">پیوند سلول</a>`:''}${c.comment?'<hr>'+esc(c.comment):''}</td><td>${c.f?`<code class="formula">${esc(c.f)}</code>`:'مقدار نوشته‌شده در فایل'}${c.nf?`<small> قالب: <bdi>${esc(c.nf)}</bdi></small>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<p class="fine">${esc(q.ctx)}</p><div class="quote">${q.v.map(esc).join('<br>')}</div>`;
  let f=q.loc[0][0],refNums=[...new Set(q.v.join(' ').match(/\[\s*\d+\s*\]/g)||[])];dialog(`<h2>${esc(area)} <bdi>${esc(l)}</bdi></h2><div class="sub">${info}</div><h3 class="space">نشانی‌های ثبت‌شده</h3>${locs}<p class="fine">برچسب‌های «تأییدشده» یا «واقعیت» در نقل منبع، ارزیابی همان نویسنده‌اند. ردیف شیت با نشانی سلول قابل تطبیق است.</p>`)}
-function sourceAreas(){$('evArea').innerHTML=opt('','همهٔ بخش‌ها')+($('evSource').value?ar.meta[$('evSource').value].areas:[]).map(k=>opt(k,k)).join('')}
-function renderEvidence(){let q=norm($('evQ').value),f=$('evSource').value,a=$('evArea').value,u=$('evDup').value,rs=[];hist.forEach((rec,i)=>{if((!f||rec.loc.some(l=>l[0]===f&&(!a||l[1]===a)))&&(!q||searchData[i].includes(q))&&(u==='all'||(u==='multi'?rec.loc.length>1:rec.loc.length===1)))rs.push(i)});let psize=15;evPage=Math.min(evPage,Math.max(0,Math.ceil(rs.length/psize)-1));$('prevPage').disabled=evPage===0;$('nextPage').disabled=(evPage+1)*psize>=rs.length;$('evMeta').textContent=fa(rs.length)+' رکورد · صفحهٔ '+fa(evPage+1)+' از '+fa(Math.max(1,Math.ceil(rs.length/psize)));$('evRows').innerHTML=rs.slice(evPage*psize,(evPage+1)*psize).map(i=>{let q=hist[i],loc=q.loc.find(l=>(!f||l[0]===f)&&(!a||l[1]===a))||q.loc[0];return `<div class="evidenceRow"><div><span class="badge">${esc(loc[0])} / ${esc(loc[1])} / ${esc(loc[2])}</span> <small>${q.loc.length>1?fa(q.loc.length)+' نشانی از متن همسان':''}</small><p>${esc(q.v.join(' · ').slice(0,200))}</p></div>${btnE(i,'جزئیات')}</div>`}).join('')||'<p>موردی با این جست‌وجو یافت نشد.</p>'}
-function evidenceHome(){tab('evidence');evPage=0;$('evQ').value='';$('evDup').value='all';$('evSource').value='';sourceAreas();renderEvidence()}
 function showImg(h){let locs=ar.figs.filter(q=>q[3]===h);dialog(`<h3>شکل اصلیِ گزارش؛ نه سری استخراج‌شدهٔ جدید</h3><img style="max-width:100%" src="data:image/png;base64,${ar.images[h]}"><p>${locs.map(l=>esc(ar.meta[l[0]].alias+' / '+l[1])).join(' • ')}</p>`)}
-const red='TS-42 TS-43 TS-44 TS-48 TS-49 SL-22 SL-23 SL-25 SL-26 SL-28 SL-56 SL-57'.split(' '),yel='TS-06 TS-19 TS-39 TS-47 SL-21 SL-29 SL-33 SL-35 SL-44 SL-58 SL-59 SL-60 SL-64'.split(' '),light=id=>red.includes(id)?'قرمز':yel.includes(id)?'زرد':'بدون انتساب قطعی';function register(){let q=norm($('regQ').value),s=$('regSide').value,l=$('regStatus').value;regRows=ar.registry.filter(x=>(!q||norm(x.v.join(' ')).includes(q))&&(!s||x.id.startsWith(s))&&(!l||light(x.id)===l));$('regCount').textContent=fa(regRows.length)+' شناسه';$('regTable').innerHTML='<table><thead><tr><th>شناسه</th><th>شاخص</th><th>مقدار نقل‌شده</th><th>واحد</th><th>تاریخ و منبع</th><th>ردیابی</th></tr></thead><tbody>'+regRows.map(x=>`<tr><td><bdi class="flag ${red.includes(x.id)?'red':yel.includes(x.id)?'yellow':''}">${x.id}</bdi></td><td>${esc(x.v[1])}</td><td>${fmt(x.v[6])}</td><td>${fmt(x.v[5])}</td><td>${fmt(x.v[7])}</td><td>${btnE(x.r,'۱۷ فیلد منبع')} ${button(x.node,'گراف')}</td></tr>`).join('')+'</tbody></table>'}
+const red='TS-42 TS-43 TS-44 TS-48 TS-49 SL-22 SL-23 SL-25 SL-26 SL-28 SL-56 SL-57'.split(' '),yel='TS-06 TS-19 TS-39 TS-47 SL-21 SL-29 SL-33 SL-35 SL-44 SL-58 SL-59 SL-60 SL-64'.split(' '),light=id=>red.includes(id)?'قرمز':yel.includes(id)?'زرد':'بدون انتساب قطعی';
 function issueCard(q,i){return `<section class="control"><div class="split"><b class="badge ${q[0]==='اختلاف باز'?'red':''}">${esc(q[0])}</b><b class="eng">CHECK ${String(i+1).padStart(2,'0')}</b></div><h3>${esc(q[1])}</h3><p>${esc(q[2])}</p><div class="fine">${esc(q[3])}</div><div class="neighbors">${q[4].map(n=>btnE(n)).join('')}</div></section>`}function audit(){let t=$('issueType').value;$('issueList').innerHTML=ar.issues.map((q,i)=>!t||q[0]===t?issueCard(q,i):'').join('')}
 function dayplot(){let key=$('series').value||'B',s='رصد بازار',v=Array.from({length:6},(_,i)=>cv('F2',s,i+2,key)),days=[0,1,2,5,6,7],dt=['۲۵ نوامبر','۲۶','۲۷','۳۰','۱ دسامبر','۲'],min=Math.min(...v),max=Math.max(...v),span=max-min||1;let ps=v.map((n,i)=>[50+days[i]*62,124-(n-min)/span*84]);let path=ps.map(([x,y],i)=>(i?'L':'M')+x+','+y).join(' ');$('marketPlot').innerHTML=`<div class="pricehead"><strong><bdi>${fa(v.at(-1))}</bdi></strong><span>${key==='D'?'تن ثبت‌شده':'دلار / تن فلز'} · ۲ دسامبر ۲۰۲۶</span></div><svg viewBox="0 0 535 161" class="chartsvg" role="img" aria-label="روند شش تاریخ ثبت شده، محور عمودی با مقیاس محلی"><path d="${path} L484,132 L50,132 Z" fill="#d6e9dd"/><path d="${path}" fill="none" stroke="#257564" stroke-width="3"/>${ps.map(([x,y],i)=>`<g role="button" tabindex="0" data-plot="${i+2}"><circle cx="${x}" cy="${y}" r="5" fill="#fffef8" stroke="#287f6b" stroke-width="2"/><text x="${x}" y="${y-10}" text-anchor="middle">${fa(v[i])}</text><text x="${x}" y="154" text-anchor="middle">${dt[i]}</text><title>${esc(cv('F2',s,i+2,'A'))}: ${v[i]}</title></g>`).join('')}</svg>`}
 function cellsTable(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function marketDesk(){dayplot();$('quotes').innerHTML=[['S2','۲٬۸۴۴٫۵','گزارش راهبردی'],['F2 / F4','۲٬۸۴۵','بازنشر غرب‌متال'],['MX','۲٬۸۵۴٫۵','بسته‌شدن SMM در مدل']].map(([id,v,t])=>`<div class="quoteItem"><span>${t}</span><bdi>${v}</bdi><small>${id}</small></div>`).join('');let b='پایش روند تأمین';$('weekly').innerHTML=cellsTable(['شاخص','۲۶ نوامبر','۳ دسامبر'],[['موجودی آلومینا، هزار تن','I'],['بهره‌برداری پالایشگاه، ٪','G'],['ارسال بوکسیت گینه، میلیون تن','M'],['ورود بوکسیت چین، میلیون تن','N']].map(([n,k])=>[n,...[50,51].map(i=>btnE(rr('F2',b,i),fa(cv('F2',b,i,k)*(k==='G'?100:1))))]));$('modelCompare').innerHTML=[['MX','فروش داخلی پایه','−۱۶۸٫۸۳','سناریوها',27],['F2','نمونهٔ پس از بهره','۲۹۰٫۲۸','مدل',43],['F4','نمونهٔ پیش از مالیات','۶۱۶٫۹۱','تجزیه قیمت',18]].map(([f,n,v,k,row])=>`<div class="quoteItem"><span>${n} · ${f}</span><bdi>${v}</bdi>${sp(f,k,row,'سند')}</div>`).join('')}
 function gbar(v,lim){let width=48*Math.abs(v)/(lim||1);return `<span class="bartrack"><i style="left:${v>=0?50:50-width}%;width:${width}%;background:${v>=0?'#30856c':'#b3654e'}"></i></span>`}
-function modelPage(){let f=$('modelSel').value||'MX',out=$('modelBody');if(f==='MX'){out.innerHTML=`<p class="notice">خروجی‌های ذخیره‌شدهٔ فایل اصلی؛ سناریوها پیش‌بینی یا قیمت قطعی نیستند. احتمال‌ها ذهنی‌اند.</p><div class="toolrow"><label>سناریو <select id="scChoice">${[0,1,2,3].map((k)=>opt(k,cv('MX','سناریوها',4,'BCDE'[k]))).join('')}</select></label></div><div id="scenarioTab"></div><h3 class="space">حساسیت حاشیهٔ داخلی؛ تغییر نسبت به پایه</h3><small>دلار معادل بر تن؛ هر ردیف آزمون جداگانه است. دامنه‌ها همبستگی یا اثر قابل‌جمع نیستند.</small><div id="sensTable"></div>`;$('scChoice').onchange=scenario;scenario();let s='حساسیت',lim=400;$('sensTable').innerHTML=cellsTable(['متغیر','تغییر در نقطهٔ پایین','تغییر در نقطهٔ بالا','مقیاس نقطهٔ بالا','شاهد'],Array.from({length:13},(_,k)=>{let i=k+5;return[fmt(cv(f,s,i,'A')),fmt(cv(f,s,i,'D')),fmt(cv(f,s,i,'E')),gbar(cv(f,s,i,'E'),lim),sp(f,s,i,'ردیف')]}));return}if(f==='F4'){out.innerHTML=`<p class="notice">ماشین‌حساب نمونهٔ آموزشی F4، با ۲۰ ورودی همان شیت. تغییرها فقط در حافظهٔ این صفحه می‌مانند و پروندهٔ واقعی را تکمیل نمی‌کنند. هزینهٔ واحد و نرخ پذیرش ثابت فرض شده‌اند.</p><details open><summary>ورودی‌های قابل تغییر</summary><div class="inputgrid">${Array.from({length:20},(_,j)=>{let i=j+5,percent=i===14;return `<label>${esc(cv(f,'ورودی',i,'A'))}<input id="f4_${i}" type="number" step="any" value="${cv(f,'ورودی',i,'B')*(percent?100:1)}"><small>${esc(cv(f,'ورودی',i,'D'))}</small></label>`}).join('')}</div></details><button id="resetCase">بازگرداندن مفروضات نمونه</button><div id="f4out" class="space"></div>`;for(let i=5;i<=24;i++)$('f4_'+i).oninput=fourCalc;$('resetCase').onclick=modelPage;fourCalc();return}if(f==='F2'){let s='گردش نقد';out.innerHTML=`<p class="notice">نمونهٔ آموزشی F2 می‌تواند هم‌زمان حاشیهٔ مثبت و کسری خط اعتبار داشته باشد. سود با وجه در دسترس یکی نیست.</p><div class="minirow"><section>حاشیه پس از بهره<strong>${fa(cv(f,'مدل',43,'B'))}</strong>دلار/تن</section><section>اوج نیاز نقد<strong>${fa(cv(f,'مدل',45,'B'))}</strong>دلار محموله</section><section>مازاد خط<strong>${fa(cv(f,'مدل',46,'B'))}</strong>دلار محموله</section></div>${cellsTable(['رویداد','روز','جریان وجه، دلار','ماندهٔ تجمعی','شاهد'],Array.from({length:7},(_,k)=>{let i=2+k;return ['A','B','C','D'].map(c=>fmt(cv(f,s,i,c))).concat(sp(f,s,i,'سلول‌ها'))}))}<h3 class="space">پل تغییر حاشیه در سه سناریو</h3>${cellsTable(['عامل','مساعد','نامساعد','تنش','شاهد'],Array.from({length:11},(_,k)=>{let i=k+2;return ['A','B','C','D'].map(c=>fmt(cv(f,'پل تغییر حاشیه',i,c))).concat(sp(f,'پل تغییر حاشیه',i,'فرمول'))}))}`;return}let dd=ar.rec.map((q,i)=>[q,i]).filter(([q])=>q.loc.some(l=>l[0]==='DD'&&l[1]==='جدول 2'));out.innerHTML=`<p class="hint">نسخهٔ متنی، فرض استرداد VAT را در آبشار وارد می‌کند. این مدل جایگزین نتایج ذخیره‌شدهٔ اکسل اصلی نشده است.</p>${cellsTable(hist[dd[0][1]].v,dd.slice(1).map(([q,i])=>q.v.map(esc)))}<div class="space">${sp('DD','متن','P34','فرض استرداد و نام ورودی مورد ادعا')} ${sp('DD','متن','P7','حاشیه و سربه‌سر گزارش متنی')}</div>`}
+
 function scenario(){let k=sc0(),c='BCDE'[k],s='سناریوها';$('scenarioTab').innerHTML=`<div class="minirow">${[22,27,31].map(i=>`<section><small>${esc(cv('MX',s,i,'A'))}</small><strong><bdi>${fa(cv('MX',s,i,c))}</bdi></strong>${sp('MX',s,i,'شاهد فرمول')}</section>`).join('')}</div><details><summary>تمام ورودی‌ها و خروجی‌های این سناریو</summary>${cellsTable(['قلم','مقدار ذخیره‌شده','ردیف'],[5,...Array.from({length:14},(_,k)=>7+k),...Array.from({length:10},(_,k)=>22+k)].map(i=>[fmt(cv('MX',s,i,'A')),fmt(cv('MX',s,i,c)),sp('MX',s,i,c+i)]))}</details>`}
 function case4(v){if(v.some(x=>x===null||!Number.isFinite(x)))throw Error('همهٔ ورودی‌ها باید عدد متناهی باشند.');let [bench,pr,out,fob,fr,ins,duty,port,inland,loss,cons,mwh,pw,an,pa,other,fin,credit,target,ton]=v;if(loss<0||loss>=100||cons<=0||ton<=0||bench<=0||fob<=0||[fr,ins,duty,port,inland,out,mwh,pw,an,pa,other,fin,credit,target].some(x=>x<0))throw Error('محدودهٔ ورودی نامعتبر است؛ افت کمتر از ۱۰۰٪، تناژ و مصرف مثبت و هزینه‌ها نامنفی باشند.');let q=1-loss/100,inc=fr+ins+duty+port+inland,land=(fob+inc)/q,nb=bench+pr-out,rest=mwh*pw+an*pa+other+fin-credit,cost=cons*land+rest,margin=nb-cost,ceil=(nb-rest-target)/cons;return[land,nb,cost,margin,ceil,ceil*q-inc,cost+out-pr,margin*ton,cons*ton/q]}
 function fourCalc(){try{let v=case4(Array.from({length:20},(_,i)=>{let t=$('f4_'+(i+5)).value;return t.trim()===''?null:Number(t)}));$('f4out').innerHTML=cellsTable(['خروجی محاسبه‌شده','مقدار جدید','واحد','نمونهٔ ذخیره‌شده','فرمول منبع'],['خوراک در کارخانه','نت‌بک کارخانه','هزینهٔ تولید و مالی','حاشیهٔ پیش از مالیات','سقف خوراک پذیرفته','سقف FOB مبدأ','شاخص سربه‌سر','حاشیهٔ کل','تناژ خشک لازم'].map((n,i)=>{let r=[8,10,17,18,19,20,21,22,24][i];return[n,fmt(v[i]),fmt(cv('F4','تجزیه قیمت',r,'D')),fmt(cv('F4','تجزیه قیمت',r,'B')),sp('F4','تجزیه قیمت',r,'B'+r)]}))}catch(e){$('f4out').textContent=e.message}}

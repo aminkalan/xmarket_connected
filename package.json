@@ -7,6 +7,7 @@
     "dev": "tsx server.ts",
     "start": "node server.ts",
     "build": "vite build",
+    "build:worker": "esbuild worker.ts --bundle --format=esm --platform=neutral --target=es2022 --outfile=worker.js",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
